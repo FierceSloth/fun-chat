@@ -1,0 +1,35 @@
+import type { AppEvents, GameEvents } from '@app-types/types';
+
+type Listener<T = unknown> = (data: T) => void;
+
+class EventEmitter<T extends string> {
+  private events: Partial<Record<T, Listener[]>> = {};
+
+  public on<U>(event: T, listener: Listener<U>): void {
+    if (!this.events[event]) {
+      this.events[event] = [];
+    }
+    this.events[event].push(listener as Listener);
+  }
+
+  public off<U>(event: T, listener: Listener<U>): void {
+    if (!this.events[event]) return;
+    this.events[event] = this.events[event].filter((l) => l !== (listener as Listener));
+  }
+
+  public emit<U>(event: T, data: U): void {
+    if (!this.events[event]) return;
+    this.events[event].forEach((listener) => listener(data));
+  }
+
+  public clear(event?: T): void {
+    if (event) {
+      this.events[event] = [];
+    } else {
+      this.events = {};
+    }
+  }
+}
+
+export const appEmitter = new EventEmitter<AppEvents>();
+export const gameEmitter = new EventEmitter<GameEvents>();

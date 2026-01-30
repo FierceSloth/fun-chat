@@ -1,6 +1,5 @@
 import { Component } from '@common/component';
 import { Router } from '@/router/router';
-import { gameEmitter } from './common/utils/emitter';
 
 export class App {
   public readonly container: Component;
@@ -19,6 +18,5 @@ export class App {
 
   public clearContainer(): void {
     this.container.destroyChildren();
-    gameEmitter.clear();
   }
 }

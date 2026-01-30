@@ -1,13 +1,13 @@
 import { DefaultPath, PagePath } from '@enums/enums';
-
-import { LoginPage } from '@/pages/login-page/login-page';
-import { MainPage } from '@/pages/main-page/main-page';
-import { NotFound } from '@pages/not-found/not-found';
-
 import { appEmitter } from '@/common/utils/emitter';
+
+import { LoginPage } from '@pages/login-page/login-page';
+import { MainPage } from '@pages/main-page/main-page';
+import { NotFound } from '@pages/not-found/not-found';
+import { AboutPage } from '@/pages/about-page/about-page';
+
 import type { IPage } from '@app-types/types';
 import type { App } from '@/app';
-import { AboutPage } from '@/pages/about-page/about-page';
 
 export class Router {
   private pages: Record<string, IPage>;

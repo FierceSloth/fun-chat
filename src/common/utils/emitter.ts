@@ -2,7 +2,7 @@ import type { AppEvents, GameEvents } from '@app-types/types';
 
 type Listener<T = unknown> = (data: T) => void;
 
-class EventEmitter<T extends string> {
+export class EventEmitter<T extends string> {
   private events: Partial<Record<T, Listener[]>> = {};
 
   public on<U>(event: T, listener: Listener<U>): void {

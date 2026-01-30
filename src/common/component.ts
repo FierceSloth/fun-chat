@@ -1,7 +1,15 @@
 import type { IComponent } from '@app-types/types';
 
+interface IEmitter<T extends string> {
+  on<U>(event: T, listener: (data: U) => void): void;
+  off<U>(event: T, listener: (data: U) => void): void;
+}
+
 export class Component<T extends HTMLElement = HTMLElement> {
   public readonly node: T;
+
+  private children: Component[] = [];
+  private eventUnsubscriptions: (() => void)[] = [];
 
   constructor(
     { tag = 'div', className = '', text = '', attrs: attributes = {} }: IComponent,
@@ -24,9 +32,7 @@ export class Component<T extends HTMLElement = HTMLElement> {
     });
 
     if (children.length > 0) {
-      children.forEach((child) => {
-        this.append(child);
-      });
+      this.append(children);
     }
   }
 
@@ -64,20 +70,23 @@ export class Component<T extends HTMLElement = HTMLElement> {
     return this;
   }
 
-  public append(child: Component): this {
-    this.node.append(child.node);
-    return this;
-  }
-
-  public appendChildren(children: Component[]): this {
-    children.forEach((child) => {
-      this.append(child);
-    });
+  public append(children: Component[] | Component): this {
+    if (Array.isArray(children)) {
+      children.forEach((child) => {
+        this.node.append(child.node);
+        this.children.push(child);
+      });
+    } else {
+      this.node.append(children.node);
+      this.children.push(children);
+    }
     return this;
   }
 
   public destroyChildren(): void {
+    this.children.forEach((child) => child.destroy());
     this.node.replaceChildren();
+    this.children = [];
   }
 
   public addListener<K extends keyof HTMLElementEventMap>(
@@ -98,6 +107,17 @@ export class Component<T extends HTMLElement = HTMLElement> {
     return this;
   }
 
+  public subscribeTo<T, E extends IEmitter<string>>(
+    emitter: E,
+    event: E extends IEmitter<infer EventType> ? EventType : string,
+    listener: (data: T) => void
+  ): void {
+    emitter.on(event, listener);
+    this.eventUnsubscriptions.push(() => {
+      emitter.off(event, listener);
+    });
+  }
+
   public setDisabled(isDisabled: boolean): void {
     if (isDisabled) {
       this.node.setAttribute('disabled', 'true');
@@ -108,5 +128,10 @@ export class Component<T extends HTMLElement = HTMLElement> {
 
   public destroy(): void {
     this.node.remove();
+
+    this.eventUnsubscriptions.forEach((cleanup) => cleanup());
+    this.destroyChildren();
+
+    this.eventUnsubscriptions = [];
   }
 }

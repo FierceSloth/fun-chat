@@ -1,5 +1,9 @@
 import type { Component } from '@common/component';
 
+/* ========================================================================== */
+/*                              Global Interfaces                             */
+/* ========================================================================== */
+
 // prettier-ignore
 export type AppEvents =
   | 'router:navigate';
@@ -23,4 +27,13 @@ export interface IComponent {
 export interface IComponentChild {
   className?: string[];
   children?: Component[];
+}
+
+/* ========================================================================== */
+/*                            Validation Interfaces                           */
+/* ========================================================================== */
+
+export interface IValidateResult {
+  isValid: boolean;
+  errorMessage?: string;
 }

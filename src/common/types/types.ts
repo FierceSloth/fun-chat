@@ -5,8 +5,28 @@ import type { Component } from '@common/component';
 /* ========================================================================== */
 
 // prettier-ignore
-export type AppEvents =
+export type InternalEvents =
   | 'router:navigate';
+
+// prettier-ignore
+export type SocketEvents = 
+  | 'USER_LOGIN'
+  | 'USER_LOGOUT'
+  | 'USER_EXTERNAL_LOGIN'
+  | 'USER_EXTERNAL_LOGOUT'
+  | 'USER_ACTIVE'
+  | 'USER_INACTIVE'
+  | 'MSG_SEND'
+  | 'MSG_FROM_USER'
+  | "MSG_COUNT_NOT_READED_FROM_USER"
+  | 'MSG_DELIVER'
+  | 'MSG_READ'
+  | 'MSG_DELETE'
+  | 'MSG_EDIT'
+  | 'ERROR';
+
+// prettier-ignore
+export type AppEvents = InternalEvents | SocketEvents;
 
 // prettier-ignore
 export type GameEvents =
@@ -27,6 +47,46 @@ export interface IComponent {
 export interface IComponentChild {
   className?: string[];
   children?: Component[];
+}
+
+/* ========================================================================== */
+/*                            WebSockets Interfaces                           */
+/* ========================================================================== */
+
+export interface IDefaultResponse {
+  id: string | null;
+  type: SocketEvents;
+  payload: unknown;
+}
+
+export interface IDefaultError extends IDefaultResponse {
+  id: string;
+  type: 'ERROR';
+  payload: {
+    error: string;
+  };
+}
+
+export interface IAuthenticationRequest extends IDefaultResponse {
+  id: string;
+  type: 'USER_LOGIN';
+  payload: {
+    user: {
+      login: string;
+      password: string;
+    };
+  };
+}
+
+export interface IAuthenticationResponse extends IDefaultResponse {
+  id: string;
+  type: 'USER_LOGIN';
+  payload: {
+    user: {
+      login: string;
+      isLogined: boolean;
+    };
+  };
 }
 
 /* ========================================================================== */

@@ -1,6 +1,6 @@
 import type { IComponentChild } from '@/common/types/types';
 import { Component } from '@/common/component';
-import styles from './card.module.scss';
+import styles from './glass-card.module.scss';
 
 interface IProps extends IComponentChild {}
 

@@ -3,8 +3,7 @@
   version="1.1"
   xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:svgjs="http://svgjs.dev/svgjs"
-  viewBox="0 0 800 450"
-  opacity="1"
+  viewBox="0 0 800 800"
 >
   <defs>
     <filter
@@ -18,7 +17,7 @@
       color-interpolation-filters="sRGB"
     >
       <feGaussianBlur
-        stdDeviation="100"
+        stdDeviation="114"
         x="0%"
         y="0%"
         width="100%"
@@ -30,6 +29,6 @@
     </filter>
   </defs>
   <g filter="url(#bbblurry-filter)">
-    <ellipse rx="164" ry="103.5" cx="400.61006580699575" cy="106.86451027610083" fill="#2563ebff"></ellipse>
+    <ellipse rx="137" ry="112" cx="399.9750073817387" cy="322.4843652535484" fill="#2563ebff"></ellipse>
   </g>
 </svg>

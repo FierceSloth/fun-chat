@@ -42,7 +42,14 @@ export class LoginPage {
       // TODO: add validator
     });
 
-    this.aboutButton = new Button({ className: [styles.button], type: 'button', text: buttonMessages.about });
+    // this.userInput.setError('Error: invalid string max 10 length');
+    // this.passwordInput.setSuccess();
+
+    this.aboutButton = new Button({
+      className: [styles.button, styles.aboutButton],
+      type: 'button',
+      text: buttonMessages.about,
+    });
     this.loginButton = new Button({ className: [styles.button], type: 'submit', text: buttonMessages.login });
     const buttonContainer = new Component({ className: styles.buttonContainer }, this.aboutButton, this.loginButton);
 

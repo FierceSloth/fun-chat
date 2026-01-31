@@ -1,0 +1,6 @@
+@use '@/styles/glassmorphism' as *;
+
+.card {
+  @include glass-base;
+  padding: 20px;
+}

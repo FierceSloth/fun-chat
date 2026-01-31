@@ -8,7 +8,7 @@
   --color-error: #ef4444;
   --color-success: #22c55e;
 
-  --bg-app: #0f172a;
+  --bg-app: #02091b;
 
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
@@ -78,6 +78,7 @@ body {
   animation: fadeIn 1s ease-out forwards;
 
   display: flex;
+  align-items: center;
   flex-direction: column;
 
   @media (max-width: 768px) {
@@ -87,6 +88,7 @@ body {
 
 h1 {
   font-size: 2.5rem;
+  font-weight: 500;
 }
 
 h2 {

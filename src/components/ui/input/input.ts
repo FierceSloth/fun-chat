@@ -6,16 +6,17 @@ interface IProps extends IComponentChild {
   type?: string;
   labelText?: string;
   placeholder?: string;
-  validator?: (value: string) => IValidateResult;
 }
+
+type Validator = (value: string) => IValidateResult;
 
 export class Input extends Component {
   private inputEl: HTMLInputElement;
   private errorEl: HTMLElement;
   private valid = false;
 
-  constructor({ className = [], type = 'text', labelText = '', placeholder = '', validator }: IProps) {
-    super({ className: [styles.сontainer, ...className] });
+  constructor({ className = [], type = 'text', labelText = '', placeholder = '' }: IProps) {
+    super({ className: [styles.container, ...className] });
 
     const inputAttributes = {
       type,
@@ -32,15 +33,9 @@ export class Input extends Component {
 
     this.inputEl = input.node;
     this.errorEl = error.node;
-
-    if (validator) {
-      input.addListener('input', () => {
-        this.validate(validator);
-      });
-    }
   }
 
-  public validate(validator: (value: string) => IValidateResult): boolean {
+  public validate(validator: Validator): boolean {
     const result = validator(this.getValue());
 
     if (!result.isValid && result.errorMessage) {

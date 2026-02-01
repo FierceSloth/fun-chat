@@ -5,6 +5,7 @@ import { Component } from '@common/component';
 import styles from './login-page.module.scss';
 import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { buttonMessages, inputMessages, pageTitleMessages } from '@/common/constants/messages';
+import { LoginController } from '@/controller/login-controller';
 
 export class LoginPage {
   public userInput!: Input;
@@ -13,6 +14,7 @@ export class LoginPage {
   public loginButton!: Button;
   public aboutButton!: Button;
 
+  private controller!: LoginController;
   private container: Component;
 
   constructor(container: Component) {
@@ -31,7 +33,6 @@ export class LoginPage {
       type: 'text',
       labelText: inputMessages.userLabel,
       placeholder: inputMessages.userPlaceholder,
-      // TODO: add validator
     });
 
     this.passwordInput = new Input({
@@ -39,18 +40,20 @@ export class LoginPage {
       type: 'password',
       labelText: inputMessages.passwordLabel,
       placeholder: inputMessages.passwordPlaceholder,
-      // TODO: add validator
     });
-
-    // this.userInput.setError('Error: invalid string max 10 length');
-    // this.passwordInput.setSuccess();
 
     this.aboutButton = new Button({
       className: [styles.button, styles.aboutButton],
       type: 'button',
       text: buttonMessages.about,
     });
-    this.loginButton = new Button({ className: [styles.button], type: 'submit', text: buttonMessages.login });
+    this.loginButton = new Button({
+      className: [styles.button],
+      type: 'submit',
+      text: buttonMessages.login,
+    });
+    this.loginButton.setDisabled(true);
+
     const buttonContainer = new Component({ className: styles.buttonContainer }, this.aboutButton, this.loginButton);
 
     const form = new Component(
@@ -65,9 +68,16 @@ export class LoginPage {
     /* ========================================================================== */
 
     const glassCard = new GlassCard({ className: [styles.card] }, pageTitle, form);
-
     this.container.append(glassCard);
+
+    /* ========================================================================== */
+    /*                                 Controller                                 */
+    /* ========================================================================== */
+
+    this.controller = new LoginController(this);
   }
 
-  public destroy(): void {}
+  public destroy(): void {
+    this.controller.destroy();
+  }
 }

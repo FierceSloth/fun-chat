@@ -78,6 +78,6 @@ export class LoginPage {
   }
 
   public destroy(): void {
-    this.controller.destroy();
+    this.controller?.destroy();
   }
 }

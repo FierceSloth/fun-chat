@@ -4,6 +4,7 @@ import { PagePath } from '@/common/enums/enums';
 import type { IAuthenticationResponse, IDefaultError, IValidateResult } from '@/common/types/types';
 import { appEmitter } from '@/common/utils/emitter';
 import type { LoginPage } from '@/pages/login-page/login-page';
+import { authService } from '@/service/auth';
 import { webSocketService } from '@/service/socket';
 
 export class LoginController {
@@ -97,6 +98,8 @@ export class LoginController {
   private onLoginSuccess = (payload: IAuthenticationResponse['payload']): void => {
     if (payload.user.isLogined) {
       console.log('Login success:', payload.user.login);
+
+      authService.login(payload.user.login);
       appEmitter.emit('router:navigate', PagePath.MAIN);
     }
   };

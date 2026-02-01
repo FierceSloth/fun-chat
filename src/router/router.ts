@@ -8,6 +8,7 @@ import { AboutPage } from '@pages/about-page/about-page';
 
 import type { IPage } from '@app-types/types';
 import type { App } from '@/app';
+import { authService } from '@/service/auth';
 
 export class Router {
   private pages: Record<string, IPage>;
@@ -41,6 +42,18 @@ export class Router {
     }
 
     if (path === (DefaultPath.EMPTY as string) || path === (DefaultPath.SLASH as string)) {
+      this.navigate(PagePath.MAIN);
+      return;
+    }
+
+    const isAuthorized = authService.isAuthorized();
+
+    if (!isAuthorized && path === (PagePath.MAIN as string)) {
+      this.navigate(PagePath.LOGIN);
+      return;
+    }
+
+    if (isAuthorized && path === (PagePath.LOGIN as string)) {
       this.navigate(PagePath.MAIN);
       return;
     }

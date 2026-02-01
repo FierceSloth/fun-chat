@@ -1,5 +1,6 @@
 import { Component } from '@common/component';
 import { Router } from '@/router/router';
+import { webSocketService } from '@/service/socket';
 
 export class App {
   public readonly container: Component;
@@ -14,6 +15,7 @@ export class App {
 
   public start(): void {
     this.router.listen();
+    webSocketService.connect();
   }
 
   public clearContainer(): void {

@@ -1,0 +1,39 @@
+export const pageTitleMessages = {
+  authorization: 'Authorization',
+};
+
+export const inputMessages = {
+  userPlaceholder: 'Enter username',
+  passwordPlaceholder: 'Enter password',
+  userLabel: 'Username',
+  passwordLabel: 'Password',
+};
+
+export const buttonMessages = {
+  about: 'About',
+  login: 'Log in',
+};
+
+export const validatorMessages = {
+  username: {
+    required: 'Username is required',
+    minLength: 'Username must be at least 3 characters long',
+    firstLetterUppercase: 'The first letter must be uppercase',
+    invalidChars: 'Only English letters and hyphens are allowed',
+  },
+  password: {
+    required: 'Password is required',
+    minLength: 'Password must be at least 4 characters long',
+  },
+  server: {
+    incorrectPassword: 'Incorrect password',
+    userAlreadyLogined: 'User with this login is already authorized',
+    unknown: 'Unknown server error',
+  },
+};
+
+export const defaultErrorMessages = {
+  alreadyLogged: 'a user with this login is already authorized',
+  alreadyAuthorized: 'another user is already authorized in this connection',
+  incorrectPassword: 'incorrect password',
+};

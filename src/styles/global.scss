@@ -1,11 +1,19 @@
-:root {
-  --font-main: 'ADLaM Display', system-ui;
+@use './reset';
+@use './glassmorphism';
 
-  --blue-black: #0d1321;
-  --blue-deep: #1d2d44;
-  --blue-medium: #3e5c76;
-  --blue-light: #748cab;
-  --white: #eef4ed;
+:root {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+
+  --bg-app: #02091b;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -16,7 +24,7 @@ html {
   overflow-y: scroll;
   scrollbar-gutter: stable;
 
-  background-color: var(--blue-black);
+  background-color: var(--bg-app);
 }
 
 html::before {
@@ -28,7 +36,7 @@ html::before {
   height: 100%;
   z-index: -1;
 
-  background-image: url();
+  background-image: url(../assets/svg/background.svg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -36,7 +44,7 @@ html::before {
 
 body {
   background-color: transparent;
-  color: var(--white);
+  color: var(--text-main);
   font-family: var(--font-main);
 
   min-height: 100%;
@@ -70,6 +78,7 @@ body {
   animation: fadeIn 1s ease-out forwards;
 
   display: flex;
+  align-items: center;
   flex-direction: column;
 
   @media (max-width: 768px) {
@@ -79,6 +88,7 @@ body {
 
 h1 {
   font-size: 2.5rem;
+  font-weight: 500;
 }
 
 h2 {

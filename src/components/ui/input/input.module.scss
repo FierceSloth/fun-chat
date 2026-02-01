@@ -1,0 +1,68 @@
+@use '@/styles/glassmorphism' as *;
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+
+  &:focus-within {
+    .input {
+      border-color: var(--color-primary);
+    }
+  }
+
+  &.error {
+    .input {
+      border: 2px var(--color-error) solid;
+      background: rgb(from var(--color-error) r g b / 0.3);
+    }
+    .errorText {
+      opacity: 1;
+    }
+  }
+  &.success {
+    .input {
+      border: 2px var(--color-success) solid;
+    }
+    .errorText {
+      opacity: 0;
+    }
+  }
+}
+
+.label {
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 400;
+  width: fit-content;
+  transition: all 0.3s;
+}
+
+.input {
+  @include glass-base();
+  color: var(--text-main);
+  padding: 11px 20px;
+  font-size: 1rem;
+  border-radius: 30px;
+  background: rgb(from var(--bg-app) r g b / 0.25);
+  border: 2px solid rgba(145, 145, 145, 0.3);
+  outline: none;
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.errorText {
+  color: var(--color-error);
+  position: absolute;
+  right: 0;
+  top: 2px;
+  font-size: 0.9rem;
+}

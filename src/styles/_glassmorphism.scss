@@ -35,8 +35,8 @@
   }
 }
 
-@mixin glass-base($opacity: 0.05) {
-  background: rgba(231, 231, 231, $opacity);
+@mixin glass-base($opacity: 0.08) {
+  background: rgb(from var(--text-muted) r g b / $opacity);
   // backdrop-filter: blur(25px);
   // -webkit-backdrop-filter: blur(25px);
 

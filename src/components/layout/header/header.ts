@@ -9,6 +9,7 @@ import logoutIcon from '@assets/svg/logout.svg';
 
 import styles from './header.module.scss';
 import { authService } from '@/service/auth';
+import { GlassCard } from '../glass-card/glass-card';
 
 interface IProps extends IComponentChild {}
 
@@ -21,7 +22,7 @@ const logoutButtonAttributes = {
   src: logoutIcon,
 };
 
-export class Header extends Component {
+export class Header extends GlassCard {
   public readonly aboutButton: IconButton;
   public readonly logoutButton: IconButton;
   private userNameEl: Component;

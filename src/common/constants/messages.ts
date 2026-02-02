@@ -43,3 +43,9 @@ export const defaultErrorMessages = {
   alreadyAuthorized: 'another user is already authorized in this connection',
   incorrectPassword: 'incorrect password',
 };
+
+export const footerMessages = {
+  rssLink: 'RSS School',
+  githubLink: 'FierceSloth',
+  year: '2026',
+};

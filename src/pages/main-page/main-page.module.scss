@@ -1,0 +1,32 @@
+.header .footer {
+  height: 7svh;
+}
+
+.pageContainer {
+  max-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  overflow: hidden;
+}
+
+.mainContent {
+  width: 100%;
+  height: calc(76svh - 20px);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar {
+  height: 100%;
+  width: 35%;
+}
+
+.chat {
+  height: 100%;
+  width: 65%;
+}

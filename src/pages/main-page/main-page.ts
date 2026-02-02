@@ -1,8 +1,11 @@
 import type { Component } from '@common/component';
+import { Header } from '@/components/layout/header/header';
 
-// import styles from './main-page.module.scss';
+import styles from './main-page.module.scss';
 
 export class MainPage {
+  public header!: Header;
+
   private container: Component;
 
   constructor(container: Component) {
@@ -10,7 +13,9 @@ export class MainPage {
   }
 
   public render(): void {
-    this.container.node.innerHTML = '<h1> Main Page </h1>';
+    this.header = new Header({ className: [styles.header] });
+
+    this.container.append([this.header]);
   }
 
   public destroy(): void {}

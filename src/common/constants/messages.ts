@@ -1,5 +1,6 @@
 export const pageTitleMessages = {
   authorization: 'Authorization',
+  main: 'Fun Chat',
 };
 
 export const inputMessages = {
@@ -12,6 +13,11 @@ export const inputMessages = {
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
+};
+
+export const imageAlts = {
+  about: 'About Icon',
+  logout: 'Logout Icon',
 };
 
 export const validatorMessages = {

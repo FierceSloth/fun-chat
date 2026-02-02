@@ -30,6 +30,10 @@ class AuthService {
     sessionStorage.removeItem(AUTH_STORAGE_KEY);
   }
 
+  public getUser(): string | null {
+    return this.currentUser;
+  }
+
   public isAuthorized(): boolean {
     return this.authorized;
   }

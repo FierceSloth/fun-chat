@@ -1,7 +1,7 @@
 import { Component } from '@common/component';
 import type { IComponentChild } from '@/common/types/types';
 
-import styles from './image-button.module.scss';
+import styles from './icon-button.module.scss';
 
 interface IImageAttributes {
   src: string;
@@ -13,7 +13,7 @@ interface IProps extends IComponentChild {
   type?: 'button' | 'submit' | 'reset';
 }
 
-export class ImageButton extends Component {
+export class IconButton extends Component {
   constructor({ className = [], attrs, type = 'button' }: IProps) {
     super({ tag: 'button', className: [styles.button, ...className], attrs: { type } });
 

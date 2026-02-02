@@ -1,18 +1,20 @@
 .button {
+  all: unset;
   cursor: pointer;
-  filter: brightness(0) saturate(100%) invert(76%) sepia(7%) saturate(876%) hue-rotate(176deg) brightness(84%)
-    contrast(86%);
-  transition: all 0.3s;
+  transition: all 0.5s;
+  filter: brightness(0) saturate(100%) invert(59%) sepia(6%) saturate(945%) hue-rotate(175deg) brightness(88%)
+    contrast(88%);
 
   .icon {
-    width: 32px;
+    width: 1.6rem;
   }
 
   &:hover {
-    transform: translateY(-1px);
+    filter: brightness(0) saturate(100%) invert(30%) sepia(91%) saturate(1432%) hue-rotate(206deg) brightness(93%)
+      contrast(98%);
   }
 
   &:active {
-    transform: translateY(0);
+    transform: scale(0.95);
   }
 }

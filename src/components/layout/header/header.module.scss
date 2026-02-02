@@ -1,0 +1,31 @@
+@use '@/styles/glassmorphism' as *;
+
+.header {
+  @include glass-base;
+  width: 100%;
+  padding: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.text {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-white);
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.userLabel {
+  color: var(--text-muted);
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 25px;
+}

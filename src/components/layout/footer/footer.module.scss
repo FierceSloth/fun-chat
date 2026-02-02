@@ -3,14 +3,14 @@
   padding: 20px;
 
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
 }
 
 .text {
   font-size: 1.1rem;
   font-weight: 400;
-  color: var(--text-white);
+  color: var(--text-muted);
 }
 
 .link {
@@ -19,5 +19,6 @@
 
   &:hover {
     color: var(--color-primary-hover);
+    text-decoration: none;
   }
 }

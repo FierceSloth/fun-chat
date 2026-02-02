@@ -1,8 +1,16 @@
-import type { Component } from '@common/component';
+import { Component } from '@common/component';
+import { Header } from '@/components/layout/header/header';
+import { Footer } from '@/components/layout/footer/footer';
+import { GlassCard } from '@/components/layout/glass-card/glass-card';
 
-// import styles from './main-page.module.scss';
+import styles from './main-page.module.scss';
 
 export class MainPage {
+  public header!: Header;
+  public sidebar!: GlassCard;
+  public chat!: GlassCard;
+  public footer!: Footer;
+
   private container: Component;
 
   constructor(container: Component) {
@@ -10,7 +18,22 @@ export class MainPage {
   }
 
   public render(): void {
-    this.container.node.innerHTML = '<h1> Main Page </h1>';
+    this.header = new Header({ className: [styles.header] });
+
+    this.sidebar = new GlassCard({ className: [styles.sidebar] }); // ? Temporary
+    this.chat = new GlassCard({ className: [styles.chat] }); // ? Temporary
+
+    const mainContent = new Component({ className: styles.mainContent }, this.sidebar, this.chat);
+
+    this.footer = new Footer({ className: [styles.footer] });
+
+    const pageContainer = new Component(
+      { tag: 'main', className: ['pageContainer', styles.pageContainer] },
+      this.header,
+      mainContent,
+      this.footer
+    );
+    this.container.append(pageContainer);
   }
 
   public destroy(): void {}

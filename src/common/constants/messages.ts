@@ -1,5 +1,6 @@
 export const pageTitleMessages = {
   authorization: 'Authorization',
+  main: 'Fun Chat',
 };
 
 export const inputMessages = {
@@ -12,6 +13,11 @@ export const inputMessages = {
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
+};
+
+export const imageAlts = {
+  about: 'About Icon',
+  logout: 'Logout Icon',
 };
 
 export const validatorMessages = {
@@ -36,4 +42,10 @@ export const defaultErrorMessages = {
   alreadyLogged: 'a user with this login is already authorized',
   alreadyAuthorized: 'another user is already authorized in this connection',
   incorrectPassword: 'incorrect password',
+};
+
+export const footerMessages = {
+  rssLink: 'RSS School',
+  githubLink: 'FierceSloth',
+  year: '2026',
 };

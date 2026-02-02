@@ -68,7 +68,8 @@ export class LoginPage {
     /* ========================================================================== */
 
     const glassCard = new GlassCard({ className: [styles.card] }, pageTitle, form);
-    this.container.append(glassCard);
+    const pageContainer = new Component({ tag: 'main', className: ['pageContainer', styles.pageContainer] }, glassCard);
+    this.container.append(pageContainer);
 
     /* ========================================================================== */
     /*                                 Controller                                 */

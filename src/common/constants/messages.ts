@@ -3,6 +3,11 @@ export const pageTitleMessages = {
   main: 'Fun Chat',
 };
 
+export const textMessages = {
+  statusOnline: '● Online',
+  statusOffline: '● Offline',
+};
+
 export const inputMessages = {
   userPlaceholder: 'Enter username',
   passwordPlaceholder: 'Enter password',
@@ -18,6 +23,7 @@ export const buttonMessages = {
 export const imageAlts = {
   about: 'About Icon',
   logout: 'Logout Icon',
+  avatar: 'Avatart Img',
 };
 
 export const validatorMessages = {

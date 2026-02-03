@@ -15,7 +15,7 @@ class SocketService {
     this.socket = new WebSocket(SERVER_URL);
 
     this.socket.addEventListener('open', () => {
-      console.log('Connected to server');
+      console.warn('Connected to server');
     });
 
     this.socket.addEventListener('message', (event: MessageEvent) => {

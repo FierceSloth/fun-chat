@@ -24,12 +24,14 @@ export const validatorMessages = {
   username: {
     required: 'Username is required',
     minLength: 'Username must be at least 3 characters long',
+    maxLength: 'Username must be at most 15 characters long',
     firstLetterUppercase: 'The first letter must be uppercase',
     invalidChars: 'Only English letters and hyphens are allowed',
   },
   password: {
     required: 'Password is required',
     minLength: 'Password must be at least 4 characters long',
+    maxLength: 'Password must be at most 15 characters long',
   },
   server: {
     incorrectPassword: 'Incorrect password',

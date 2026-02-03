@@ -13,6 +13,7 @@ export const inputMessages = {
   passwordPlaceholder: 'Enter password',
   userLabel: 'Username',
   passwordLabel: 'Password',
+  searchPlaceholder: 'Search',
 };
 
 export const buttonMessages = {

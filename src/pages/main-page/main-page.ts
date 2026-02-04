@@ -5,6 +5,7 @@ import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { UserList } from '@/components/features/user-list/user-list';
 
 import styles from './main-page.module.scss';
+import { UserListController } from '@/controller/user-list-controller';
 
 export class MainPage {
   public header!: Header;
@@ -13,6 +14,7 @@ export class MainPage {
   public footer!: Footer;
 
   private container: Component;
+  private controller: UserListController | null = null;
 
   constructor(container: Component) {
     this.container = container;
@@ -22,13 +24,6 @@ export class MainPage {
     this.header = new Header({ className: [styles.header] });
 
     this.userList = new UserList({ className: [styles.userList] }); // ? Temporary
-
-    // for (let i = 0; i < 5; i += 1) {
-    //   this.userList.appendUser('FierceSloth', true);
-    // }
-    // for (let i = 0; i < 5; i += 1) {
-    //   this.userList.appendUser('FierceSloth', false);
-    // }
 
     this.chat = new GlassCard({ className: [styles.chat] }); // ? Temporary
 
@@ -43,7 +38,12 @@ export class MainPage {
       this.footer
     );
     this.container.append(pageContainer);
+
+    this.controller = new UserListController(this.userList);
   }
 
-  public destroy(): void {}
+  public destroy(): void {
+    this.controller?.destroy();
+    this.controller = null;
+  }
 }

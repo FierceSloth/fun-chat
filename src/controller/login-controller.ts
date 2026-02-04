@@ -99,7 +99,8 @@ export class LoginController {
     if (payload.user.isLogined) {
       console.log('Login success:', payload.user.login);
 
-      authService.login(payload.user.login);
+      const password = this.view.passwordInput.getValue();
+      authService.login(payload.user.login, password);
       appEmitter.emit('router:navigate', PagePath.MAIN);
     }
   };

@@ -2,10 +2,9 @@ import type { IComponentChild } from '@/common/types/types';
 import { Component } from '@/common/component';
 import { GlassCard } from '@components/layout/glass-card/glass-card';
 import { Input } from '@/components/ui/input/input';
+import { inputMessages } from '@/common/constants/messages';
 
 import styles from './user-list.module.scss';
-import { inputMessages } from '@/common/constants/messages';
-import { UserItem } from '../user-item/user-item';
 
 interface IProps extends IComponentChild {}
 
@@ -26,8 +25,7 @@ export class UserList extends GlassCard {
     this.userListContainer.destroyChildren();
   }
 
-  public appendUser(login: string, isLogined: boolean): void {
-    const userItem = new UserItem({ className: [styles.userItem], login, isLogined });
+  public appendUser(userItem: Component): void {
     this.userListContainer.append(userItem);
   }
 }

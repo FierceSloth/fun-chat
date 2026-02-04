@@ -30,7 +30,7 @@ export class Header extends GlassCard {
   constructor({ className = [] }: IProps, ...children: Component[]) {
     super({ tag: 'header', className: [styles.header, ...className] }, ...children);
 
-    const user = authService.getUser() || 'Guest';
+    const user = authService.getUserLogin() || 'Guest';
     this.userNameEl = new Component({ className: [styles.text] });
     this.updateUserName(user);
 

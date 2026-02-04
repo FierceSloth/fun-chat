@@ -14,8 +14,8 @@ export class App {
   }
 
   public start(): void {
-    this.router.listen();
     webSocketService.connect();
+    this.router.listen();
   }
 
   public clearContainer(): void {

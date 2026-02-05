@@ -2,16 +2,19 @@ import { Component } from '@common/component';
 import { Header } from '@/components/layout/header/header';
 import { Footer } from '@/components/layout/footer/footer';
 import { GlassCard } from '@/components/layout/glass-card/glass-card';
+import { UserList } from '@/components/features/user-list/user-list';
 
 import styles from './main-page.module.scss';
+import { MainController } from '@/controller/main-controller';
 
 export class MainPage {
   public header!: Header;
-  public sidebar!: GlassCard;
+  public userList!: UserList;
   public chat!: GlassCard;
   public footer!: Footer;
 
   private container: Component;
+  private controller: MainController | null = null;
 
   constructor(container: Component) {
     this.container = container;
@@ -20,10 +23,11 @@ export class MainPage {
   public render(): void {
     this.header = new Header({ className: [styles.header] });
 
-    this.sidebar = new GlassCard({ className: [styles.sidebar] }); // ? Temporary
+    this.userList = new UserList({ className: [styles.userList] }); // ? Temporary
+
     this.chat = new GlassCard({ className: [styles.chat] }); // ? Temporary
 
-    const mainContent = new Component({ className: styles.mainContent }, this.sidebar, this.chat);
+    const mainContent = new Component({ className: styles.mainContent }, this.userList, this.chat);
 
     this.footer = new Footer({ className: [styles.footer] });
 
@@ -34,7 +38,12 @@ export class MainPage {
       this.footer
     );
     this.container.append(pageContainer);
+
+    this.controller = new MainController(this);
   }
 
-  public destroy(): void {}
+  public destroy(): void {
+    this.controller?.destroy();
+    this.controller = null;
+  }
 }

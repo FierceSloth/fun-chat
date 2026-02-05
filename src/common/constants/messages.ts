@@ -3,11 +3,17 @@ export const pageTitleMessages = {
   main: 'Fun Chat',
 };
 
+export const textMessages = {
+  statusOnline: '● Online',
+  statusOffline: '● Offline',
+};
+
 export const inputMessages = {
   userPlaceholder: 'Enter username',
   passwordPlaceholder: 'Enter password',
   userLabel: 'Username',
   passwordLabel: 'Password',
+  searchPlaceholder: 'Search',
 };
 
 export const buttonMessages = {
@@ -18,18 +24,21 @@ export const buttonMessages = {
 export const imageAlts = {
   about: 'About Icon',
   logout: 'Logout Icon',
+  avatar: 'Avatart Img',
 };
 
 export const validatorMessages = {
   username: {
     required: 'Username is required',
     minLength: 'Username must be at least 3 characters long',
+    maxLength: 'Username must be at most 15 characters long',
     firstLetterUppercase: 'The first letter must be uppercase',
     invalidChars: 'Only English letters and hyphens are allowed',
   },
   password: {
     required: 'Password is required',
     minLength: 'Password must be at least 4 characters long',
+    maxLength: 'Password must be at most 15 characters long',
   },
   server: {
     incorrectPassword: 'Incorrect password',
@@ -48,4 +57,11 @@ export const footerMessages = {
   rssLink: 'RSS School',
   githubLink: 'FierceSloth',
   year: '2026',
+
+  linksAttrs: {
+    href: 'https://github.com/FierceSloth',
+    target: '_blank',
+  },
 };
+
+export const defualtUserName = 'Guest';

@@ -1,4 +1,4 @@
-import type { AppEvents, GameEvents } from '@app-types/types';
+import type { AppEvents, ChatEvents } from '@app-types/types';
 
 type Listener<T = unknown> = (data: T) => void;
 
@@ -32,4 +32,4 @@ export class EventEmitter<T extends string> {
 }
 
 export const appEmitter = new EventEmitter<AppEvents>();
-export const gameEmitter = new EventEmitter<GameEvents>();
+export const chatEmitter = new EventEmitter<ChatEvents>();

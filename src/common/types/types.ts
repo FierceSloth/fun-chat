@@ -29,8 +29,8 @@ export type SocketEvents =
 export type AppEvents = InternalEvents | SocketEvents;
 
 // prettier-ignore
-export type GameEvents =
-  | 'temporary';
+export type ChatEvents =
+  | 'chat:open';
 
 export interface IPage {
   render: () => void;
@@ -67,14 +67,21 @@ export interface IDefaultError extends IDefaultResponse {
   };
 }
 
+export interface IUserData {
+  login: string;
+  password: string;
+}
+
+export interface IUserState {
+  login: string;
+  isLogined: boolean;
+}
+
 export interface IAuthenticationRequest extends IDefaultResponse {
   id: string;
   type: 'USER_LOGIN';
   payload: {
-    user: {
-      login: string;
-      password: string;
-    };
+    user: IUserData;
   };
 }
 
@@ -82,11 +89,16 @@ export interface IAuthenticationResponse extends IDefaultResponse {
   id: string;
   type: 'USER_LOGIN';
   payload: {
-    user: {
-      login: string;
-      isLogined: boolean;
-    };
+    user: IUserState;
   };
+}
+
+export interface IGetUsersResponse {
+  users: IUserState[];
+}
+
+export interface IThirdPartyResponse {
+  user: IUserState;
 }
 
 /* ========================================================================== */

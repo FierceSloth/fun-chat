@@ -1,11 +1,11 @@
-import { stringRegex } from '@/common/constants/constants';
 import { defaultErrorMessages, validatorMessages } from '@/common/constants/messages';
 import { PagePath } from '@/common/enums/enums';
-import type { IAuthenticationResponse, IDefaultError, IValidateResult } from '@/common/types/types';
 import { appEmitter } from '@/common/utils/emitter';
-import type { LoginPage } from '@/pages/login-page/login-page';
+import { passwordValidator, userValidator } from '@/common/utils/validator';
 import { authService } from '@/service/auth';
 import { webSocketService } from '@/service/socket';
+import type { IAuthenticationResponse, IDefaultError } from '@/common/types/types';
+import type { LoginPage } from '@/pages/login-page/login-page';
 
 export class LoginController {
   private view: LoginPage;
@@ -48,13 +48,13 @@ export class LoginController {
     });
 
     this.view.userInput.addListener('input', () => {
-      const valid = this.view.userInput.validate(this.userValidator);
+      const valid = this.view.userInput.validate(userValidator);
       this.validationState.user = valid;
       this.handleButton();
     });
 
     this.view.passwordInput.addListener('input', () => {
-      const valid = this.view.passwordInput.validate(this.passwordValidator);
+      const valid = this.view.passwordInput.validate(passwordValidator);
       this.validationState.password = valid;
       this.handleButton();
     });
@@ -70,8 +70,8 @@ export class LoginController {
   /* ========================================================================== */
 
   private handleLogin(): void {
-    const isUserValid = this.view.userInput.validate(this.userValidator);
-    const isPasswordValid = this.view.passwordInput.validate(this.passwordValidator);
+    const isUserValid = this.view.userInput.validate(userValidator);
+    const isPasswordValid = this.view.passwordInput.validate(passwordValidator);
 
     if (isUserValid && isPasswordValid) {
       const userData = {
@@ -99,7 +99,8 @@ export class LoginController {
     if (payload.user.isLogined) {
       console.log('Login success:', payload.user.login);
 
-      authService.login(payload.user.login);
+      const password = this.view.passwordInput.getValue();
+      authService.login(payload.user.login, password);
       appEmitter.emit('router:navigate', PagePath.MAIN);
     }
   };
@@ -125,63 +126,5 @@ export class LoginController {
         break;
       }
     }
-  };
-
-  /* ========================================================================== */
-  /*                              Validate Methods                              */
-  /* ========================================================================== */
-
-  private userValidator = (value: string): IValidateResult => {
-    const minLength = 3;
-
-    const rules = [
-      {
-        condition: (name: string): boolean => name.length === 0,
-        errorMessage: validatorMessages.username.required,
-      },
-      {
-        condition: (name: string): boolean => name.length > 0 && name[0] !== name[0].toUpperCase(),
-        errorMessage: validatorMessages.username.firstLetterUppercase,
-      },
-      {
-        condition: (name: string): boolean => name.length < minLength,
-        errorMessage: validatorMessages.username.minLength,
-      },
-      {
-        condition: (name: string): boolean => !stringRegex.test(name),
-        errorMessage: validatorMessages.username.invalidChars,
-      },
-    ];
-
-    const brokenRule = rules.find((rule) => rule.condition(value));
-
-    if (brokenRule) {
-      return { isValid: false, errorMessage: brokenRule.errorMessage };
-    }
-
-    return { isValid: true };
-  };
-
-  private passwordValidator = (value: string): IValidateResult => {
-    const minLength = 4;
-
-    const rules = [
-      {
-        condition: (pass: string): boolean => pass.length === 0,
-        errorMessage: validatorMessages.password.required,
-      },
-      {
-        condition: (pass: string): boolean => pass.length < minLength,
-        errorMessage: validatorMessages.password.minLength,
-      },
-    ];
-
-    const brokenRule = rules.find((rule) => rule.condition(value));
-
-    if (brokenRule) {
-      return { isValid: false, errorMessage: brokenRule.errorMessage };
-    }
-
-    return { isValid: true };
   };
 }

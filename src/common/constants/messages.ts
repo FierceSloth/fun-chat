@@ -57,4 +57,11 @@ export const footerMessages = {
   rssLink: 'RSS School',
   githubLink: 'FierceSloth',
   year: '2026',
+
+  linksAttrs: {
+    href: 'https://github.com/FierceSloth',
+    target: '_blank',
+  },
 };
+
+export const defualtUserName = 'Guest';

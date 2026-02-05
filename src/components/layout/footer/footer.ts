@@ -7,11 +7,6 @@ import { footerMessages } from '@/common/constants/messages';
 
 interface IProps extends IComponentChild {}
 
-const githunLinkAttributes = {
-  href: 'https://github.com/FierceSloth',
-  target: '_blank',
-};
-
 export class Footer extends GlassCard {
   private rssSchoolLink: Component;
   private githubLink: Component;
@@ -25,7 +20,7 @@ export class Footer extends GlassCard {
     this.githubLink = new Component({
       tag: 'a',
       className: [styles.text, styles.link],
-      attrs: githunLinkAttributes,
+      attrs: footerMessages.linksAttrs,
       text: footerMessages.githubLink,
     });
 

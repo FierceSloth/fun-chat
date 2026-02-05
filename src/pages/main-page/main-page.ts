@@ -5,7 +5,7 @@ import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { UserList } from '@/components/features/user-list/user-list';
 
 import styles from './main-page.module.scss';
-import { UserListController } from '@/controller/user-list-controller';
+import { MainController } from '@/controller/main-controller';
 
 export class MainPage {
   public header!: Header;
@@ -14,7 +14,7 @@ export class MainPage {
   public footer!: Footer;
 
   private container: Component;
-  private controller: UserListController | null = null;
+  private controller: MainController | null = null;
 
   constructor(container: Component) {
     this.container = container;
@@ -39,7 +39,7 @@ export class MainPage {
     );
     this.container.append(pageContainer);
 
-    this.controller = new UserListController(this.userList);
+    this.controller = new MainController(this);
   }
 
   public destroy(): void {

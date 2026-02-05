@@ -16,7 +16,7 @@ export class UserItem extends Component {
   private statusEl: Component;
 
   constructor({ className = [], login, isLogined }: IProps) {
-    super({ className: [styles.userItem, ...className] });
+    super({ className: [styles.userItem, 'userItem', ...className] });
 
     this.login = login;
     this.isLogined = isLogined;

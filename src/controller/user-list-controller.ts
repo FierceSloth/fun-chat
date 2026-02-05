@@ -1,5 +1,5 @@
 import type { IGetUsersResponse, IThirdPartyResponse, IUserState } from '@/common/types/types';
-import { appEmitter } from '@/common/utils/emitter';
+import { appEmitter, chatEmitter } from '@/common/utils/emitter';
 import { UserItem } from '@/components/features/user-item/user-item';
 import type { UserList } from '@/components/features/user-list/user-list';
 import { authService } from '@/service/auth';
@@ -8,6 +8,8 @@ import { webSocketService } from '@/service/socket';
 export class UserListController {
   private view: UserList;
   private users: IUserState[] = [];
+
+  private activeUserLogin: string | null = null;
 
   constructor(view: UserList) {
     this.view = view;
@@ -106,14 +108,24 @@ export class UserListController {
       }
     });
 
-    [...onlineUsers, ...offlineUsers].forEach((user) => {
+    const allUsers = [...onlineUsers, ...offlineUsers];
+
+    allUsers.forEach((user) => {
       const userItem = new UserItem({
         login: user.login,
         isLogined: user.isLogined,
       });
 
+      if (user.login === this.activeUserLogin) {
+        userItem.setActive(true);
+      }
+
       userItem.addListener('click', () => {
-        // TODO: add eventEmitter
+        if (this.activeUserLogin === user.login) return;
+        this.activeUserLogin = user.login;
+
+        chatEmitter.emit('chat:open', user.login);
+        this.renderList();
       });
 
       this.view.appendUser(userItem);

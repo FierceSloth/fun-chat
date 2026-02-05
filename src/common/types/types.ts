@@ -29,8 +29,8 @@ export type SocketEvents =
 export type AppEvents = InternalEvents | SocketEvents;
 
 // prettier-ignore
-export type GameEvents =
-  | 'temporary';
+export type ChatEvents =
+  | 'chat:open';
 
 export interface IPage {
   render: () => void;

@@ -1,16 +1,21 @@
 import type { MainPage } from '@/pages/main-page/main-page';
-import { UserListController } from './user-list-controller';
-import { appEmitter, chatEmitter } from '@/common/utils/emitter';
+
+import { UserListController } from '@/controller/user-list-controller';
+import { ChatController } from '@/controller/chat-controller';
+
+import { appEmitter } from '@/common/utils/emitter';
 import { PagePath } from '@/common/enums/enums';
 import { authService } from '@/service/auth';
 
 export class MainController {
   private view: MainPage;
   private userListController: UserListController;
+  private chatController: ChatController;
 
   constructor(view: MainPage) {
     this.view = view;
     this.userListController = new UserListController(this.view.userList);
+    this.chatController = new ChatController(this.view.chat);
 
     this.initListeners();
   }
@@ -21,14 +26,7 @@ export class MainController {
 
   public destroy(): void {
     this.userListController.destroy();
-  }
-
-  /* ========================================================================== */
-  /*                                Logic Methods                               */
-  /* ========================================================================== */
-
-  private openChat(login: string): void {
-    console.log(`Open chat with ${login}`);
+    this.chatController.destroy();
   }
 
   /* ========================================================================== */
@@ -41,10 +39,6 @@ export class MainController {
     });
     this.view.header.logoutButton.addListener('click', () => {
       this.onLogoutClick();
-    });
-
-    chatEmitter.on<string>('chat:open', (login) => {
-      this.openChat(login);
     });
   }
 

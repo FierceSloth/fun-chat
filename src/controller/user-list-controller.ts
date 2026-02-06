@@ -124,7 +124,7 @@ export class UserListController {
         if (this.activeUserLogin === user.login) return;
         this.activeUserLogin = user.login;
 
-        chatEmitter.emit('chat:open', user.login);
+        chatEmitter.emit('chat:open', { login: user.login, isLogined: user.isLogined });
         this.renderList();
       });
 

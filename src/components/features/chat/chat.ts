@@ -43,7 +43,7 @@ export class Chat extends GlassCard {
   }
 
   public setChatContact(login: string, isLogined: boolean): void {
-    this.setDisabledForm(false);
+    this.inputField.setDisabled(false);
 
     this.contactLoginEl.setText(login);
 

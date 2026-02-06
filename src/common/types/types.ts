@@ -49,6 +49,11 @@ export interface IComponentChild {
   children?: Component[];
 }
 
+export interface IContact {
+  login: string | null;
+  isLogined: boolean;
+}
+
 /* ========================================================================== */
 /*                            WebSockets Interfaces                           */
 /* ========================================================================== */
@@ -99,6 +104,17 @@ export interface IGetUsersResponse {
 
 export interface IThirdPartyResponse {
   user: IUserState;
+}
+
+export interface IMessageRequest extends IDefaultResponse {
+  id: string;
+  type: 'MSG_SEND';
+  payload: {
+    message: {
+      to: string;
+      text: string;
+    };
+  };
 }
 
 /* ========================================================================== */

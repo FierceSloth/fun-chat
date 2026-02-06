@@ -1,8 +1,8 @@
 import { Component } from '@common/component';
 import { Header } from '@/components/layout/header/header';
 import { Footer } from '@/components/layout/footer/footer';
-import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { UserList } from '@/components/features/user-list/user-list';
+import { Chat } from '@/components/features/chat/chat';
 
 import styles from './main-page.module.scss';
 import { MainController } from '@/controller/main-controller';
@@ -10,7 +10,7 @@ import { MainController } from '@/controller/main-controller';
 export class MainPage {
   public header!: Header;
   public userList!: UserList;
-  public chat!: GlassCard;
+  public chat!: Chat;
   public footer!: Footer;
 
   private container: Component;
@@ -23,9 +23,9 @@ export class MainPage {
   public render(): void {
     this.header = new Header({ className: [styles.header] });
 
-    this.userList = new UserList({ className: [styles.userList] }); // ? Temporary
+    this.userList = new UserList({ className: [styles.userList] });
 
-    this.chat = new GlassCard({ className: [styles.chat] }); // ? Temporary
+    this.chat = new Chat({ className: [styles.chat] });
 
     const mainContent = new Component({ className: styles.mainContent }, this.userList, this.chat);
 

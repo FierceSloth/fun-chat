@@ -4,8 +4,8 @@ export const pageTitleMessages = {
 };
 
 export const textMessages = {
-  statusOnline: '● Online',
-  statusOffline: '● Offline',
+  statusOnline: 'Online',
+  statusOffline: 'Offline',
 };
 
 export const inputMessages = {
@@ -14,11 +14,13 @@ export const inputMessages = {
   userLabel: 'Username',
   passwordLabel: 'Password',
   searchPlaceholder: 'Search',
+  messagePlaceholder: 'Write a message…',
 };
 
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
+  send: 'Send',
 };
 
 export const imageAlts = {

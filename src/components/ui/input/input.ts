@@ -23,13 +23,17 @@ export class Input extends Component {
       placeholder,
     };
 
-    const label = new Component<HTMLLabelElement>({ tag: 'label', className: styles.label, text: labelText });
+    if (labelText) {
+      const label = new Component<HTMLLabelElement>({ tag: 'label', className: styles.label, text: labelText });
+      this.append(label);
+    }
+
     const input = new Component<HTMLInputElement>({ tag: 'input', className: styles.input, attrs: inputAttributes });
     const inputWrapper = new Component({ className: styles.inputWrapper }, input);
 
     const error = new Component({ className: styles.errorText });
 
-    this.append([label, inputWrapper, error]);
+    this.append([inputWrapper, error]);
 
     this.inputEl = input.node;
     this.errorEl = error.node;
@@ -70,11 +74,6 @@ export class Input extends Component {
 
   public setDisabled(isDisabled: boolean): void {
     this.inputEl.disabled = isDisabled;
-    if (isDisabled) {
-      this.addClass(styles.disabled);
-    } else {
-      this.removeClass(styles.disabled);
-    }
   }
 
   public isValid(): boolean {

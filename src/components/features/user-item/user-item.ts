@@ -36,14 +36,13 @@ export class UserItem extends Component {
   public setStatus(isLogined: boolean): void {
     this.isLogined = isLogined;
 
+    this.statusEl.toggleClass(styles.online, isLogined);
+    this.statusEl.toggleClass(styles.offline, !isLogined);
+
     if (isLogined) {
-      this.statusEl.removeClass(styles.offline);
-      this.statusEl.setText(textMessages.statusOnline);
-      this.statusEl.addClass(styles.online);
+      this.statusEl.setText(`● ${textMessages.statusOnline}`);
     } else {
-      this.statusEl.removeClass(styles.online);
-      this.statusEl.setText(textMessages.statusOffline);
-      this.statusEl.addClass(styles.offline);
+      this.statusEl.setText(`● ${textMessages.statusOffline}`);
     }
   }
 

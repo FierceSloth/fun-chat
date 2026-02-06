@@ -2,19 +2,25 @@
   all: unset;
   cursor: pointer;
   transition: all 0.5s;
-  filter: brightness(0) saturate(100%) invert(59%) sepia(6%) saturate(945%) hue-rotate(175deg) brightness(88%)
-    contrast(88%);
 
   .icon {
     width: 1.6rem;
+    filter: brightness(0) saturate(100%) invert(59%) sepia(6%) saturate(945%) hue-rotate(175deg) brightness(88%)
+      contrast(88%);
   }
 
-  &:hover {
-    filter: brightness(0) saturate(100%) invert(30%) sepia(91%) saturate(1432%) hue-rotate(206deg) brightness(93%)
-      contrast(98%);
+  &:hover:not(:disabled) {
+    .icon {
+      filter: brightness(0) saturate(100%) invert(30%) sepia(91%) saturate(1432%) hue-rotate(206deg) brightness(93%)
+        contrast(98%);
+    }
   }
 
-  &:active {
+  &:active:not(:disabled) {
     transform: scale(0.95);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
   }
 }

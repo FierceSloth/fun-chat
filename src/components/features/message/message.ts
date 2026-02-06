@@ -1,0 +1,106 @@
+import type { IComponentChild } from '@/common/types/types';
+import { Component } from '@/common/component';
+import styles from './message.module.scss';
+import { userMessageStatus } from '@/common/constants/messages';
+
+interface IProps extends IComponentChild {
+  messageAttrs: {
+    isMine: boolean;
+    from: string;
+    text: string;
+    datetime: number;
+    status: {
+      isDelivered: boolean;
+      isReaded: boolean;
+      isEdited: boolean;
+    };
+  };
+}
+
+export class Message extends Component {
+  private props: IProps['messageAttrs'];
+
+  constructor({ className = [], messageAttrs: messageAttributes }: IProps, ...children: Component[]) {
+    super({ className: [styles.message, ...className] }, ...children);
+    this.props = messageAttributes;
+
+    this.addClass(this.props.isMine ? styles.outgoing : styles.incoming);
+
+    const header = this.renderHeader();
+    const body = this.renderBody();
+
+    this.append([header, body]);
+  }
+
+  private renderHeader(): Component {
+    const { from, datetime, status, isMine } = this.props;
+
+    const header = new Component({ className: styles.header });
+
+    /* ========================================================================== */
+    /*                                    Time                                    */
+    /* ========================================================================== */
+
+    const formattedTime = new Date(datetime).toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    const timeElement = new Component({
+      tag: 'span',
+      className: styles.time,
+      text: formattedTime,
+    });
+
+    /* ========================================================================== */
+    /*                                 Info Group                                 */
+    /* ========================================================================== */
+
+    const infoGroup = new Component({ className: styles.infoGroup });
+
+    if (!isMine) {
+      const senderElement = new Component({
+        tag: 'span',
+        className: styles.sender,
+        text: from,
+      });
+      infoGroup.append(senderElement);
+    }
+
+    if (status.isEdited) {
+      const editedLabel = new Component({
+        tag: 'span',
+        className: styles.edited,
+        text: userMessageStatus.edited,
+      });
+      infoGroup.append(editedLabel);
+    }
+
+    if (isMine) {
+      const statusElement = new Component({
+        tag: 'span',
+        className: styles.statusIcon,
+        text: this.getStatusText(status),
+      });
+      infoGroup.append(statusElement);
+    }
+
+    header.append([timeElement, infoGroup]);
+
+    return header;
+  }
+
+  private renderBody(): Component {
+    return new Component({
+      tag: 'div',
+      className: styles.content,
+      text: this.props.text,
+    });
+  }
+
+  private getStatusText(status: IProps['messageAttrs']['status']): string {
+    if (status.isReaded) return '✓✓';
+    if (status.isDelivered) return '✓';
+    return '✕';
+  }
+}

@@ -1,0 +1,98 @@
+.message {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 70%;
+  padding: 4px 12px;
+  border-radius: 20px;
+
+  font-size: 1rem;
+  position: relative;
+
+  animation: popIn 0.3s ease-out;
+}
+
+.outgoing {
+  align-self: flex-end;
+  background-color: var(--color-primary);
+  color: var(--text-main);
+  text-align: end;
+  border-bottom-right-radius: 2px;
+
+  .time,
+  .edited,
+  .statusIcon {
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.incoming {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  text-align: start;
+  border-bottom-left-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  .header {
+    flex-direction: row-reverse;
+  }
+
+  .time,
+  .edited {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 0.8rem;
+
+  opacity: 0.8;
+  margin-bottom: 2px;
+  user-select: none;
+}
+
+.infoGroup {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.content {
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.sender {
+  font-weight: 500;
+}
+
+.edited {
+  font-style: italic;
+  font-size: 0.8rem;
+}
+
+.statusIcon {
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+}

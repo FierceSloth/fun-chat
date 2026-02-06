@@ -20,7 +20,6 @@ export const inputMessages = {
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
-  send: 'Send',
 };
 
 export const imageAlts = {
@@ -66,4 +65,12 @@ export const footerMessages = {
   },
 };
 
-export const defualtUserName = 'Guest';
+export const userLabels = {
+  guest: 'Guest',
+};
+
+export const userMessageStatus = {
+  edited: 'edited',
+  sent: 'sent',
+  read: 'read',
+};

@@ -55,6 +55,48 @@ export class Chat extends GlassCard {
     } else {
       this.contactStatusEl.setText(textMessages.statusOffline);
     }
+
+    // const message = new Message({
+    //   messageAttrs: {
+    //     isMine: false,
+    //     from: 'Dastan',
+    //     text: 'Привет!',
+    //     datetime: 11297,
+    //     status: {
+    //       isDelivered: true,
+    //       isReaded: false,
+    //       isEdited: false,
+    //     },
+    //   },
+    // });
+    // const message2 = new Message({
+    //   messageAttrs: {
+    //     isMine: true,
+    //     from: 'Dastan',
+    //     text: 'Привет',
+    //     datetime: 111297,
+    //     status: {
+    //       isDelivered: true,
+    //       isReaded: true,
+    //       isEdited: false,
+    //     },
+    //   },
+    // });
+    // const message3 = new Message({
+    //   messageAttrs: {
+    //     isMine: false,
+    //     from: 'Dastan',
+    //     text: 'Пока',
+    //     datetime: 11297,
+    //     status: {
+    //       isDelivered: true,
+    //       isReaded: true,
+    //       isEdited: false,
+    //     },
+    //   },
+    // });
+    // this.messagesContainer.append([message, message2, message3]);
+    // this.messagesContainer.node.scrollTop = this.messagesContainer.node.scrollHeight;
   }
 
   private setDisabledForm(isDisabled: boolean): void {

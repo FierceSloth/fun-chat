@@ -1,7 +1,7 @@
 import type { IComponentChild } from '@/common/types/types';
 import { Component } from '@/common/component';
 
-import { defualtUserName, imageAlts, pageTitleMessages } from '@/common/constants/messages';
+import { userLabels, imageAlts, pageTitleMessages } from '@/common/constants/messages';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
 
 import aboutIcon from '@assets/svg/about.svg';
@@ -30,7 +30,7 @@ export class Header extends GlassCard {
   constructor({ className = [] }: IProps, ...children: Component[]) {
     super({ tag: 'header', className: [styles.header, ...className] }, ...children);
 
-    const user = authService.getUserLogin() || defualtUserName;
+    const user = authService.getUserLogin() || userLabels.guest;
     this.userNameEl = new Component({ className: [styles.text] });
     this.updateUserName(user);
 

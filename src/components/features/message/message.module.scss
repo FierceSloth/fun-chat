@@ -3,8 +3,10 @@
   flex-direction: column;
 
   max-width: 70%;
-  padding: 4px 12px;
+  min-width: 10%;
+  padding: 4px 15px;
   border-radius: 20px;
+  text-align: start;
 
   font-size: 1rem;
   position: relative;
@@ -16,8 +18,8 @@
   align-self: flex-end;
   background-color: var(--color-primary);
   color: var(--text-main);
-  text-align: end;
   border-bottom-right-radius: 2px;
+  padding-top: 10px;
 
   .time,
   .edited,
@@ -30,7 +32,6 @@
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.1);
   color: var(--text-main);
-  text-align: start;
   border-bottom-left-radius: 2px;
   border: 1px solid rgba(255, 255, 255, 0.05);
 
@@ -51,7 +52,6 @@
   font-size: 0.8rem;
 
   opacity: 0.8;
-  margin-bottom: 2px;
   user-select: none;
 }
 
@@ -63,13 +63,16 @@
 
 .content {
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.2;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
 
 .sender {
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  opacity: 1;
 }
 
 .edited {

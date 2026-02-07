@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input/input';
 import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
 import { inputMessages, textMessages } from '@/common/constants/messages';
+import type { Message } from '@/components/features/message/message';
 
 import sendIcon from '@assets/svg/send.svg';
 
@@ -46,7 +47,6 @@ export class Chat extends GlassCard {
     this.inputField.setDisabled(false);
 
     this.contactLoginEl.setText(login);
-
     this.contactStatusEl.toggleClass(styles.online, isLogined);
     this.contactStatusEl.toggleClass(styles.offline, !isLogined);
 
@@ -55,48 +55,20 @@ export class Chat extends GlassCard {
     } else {
       this.contactStatusEl.setText(textMessages.statusOffline);
     }
+  }
 
-    // const message = new Message({
-    //   messageAttrs: {
-    //     isMine: false,
-    //     from: 'Dastan',
-    //     text: 'Привет!',
-    //     datetime: 11297,
-    //     status: {
-    //       isDelivered: true,
-    //       isReaded: false,
-    //       isEdited: false,
-    //     },
-    //   },
-    // });
-    // const message2 = new Message({
-    //   messageAttrs: {
-    //     isMine: true,
-    //     from: 'Dastan',
-    //     text: 'Привет',
-    //     datetime: 111297,
-    //     status: {
-    //       isDelivered: true,
-    //       isReaded: true,
-    //       isEdited: false,
-    //     },
-    //   },
-    // });
-    // const message3 = new Message({
-    //   messageAttrs: {
-    //     isMine: false,
-    //     from: 'Dastan',
-    //     text: 'Пока',
-    //     datetime: 11297,
-    //     status: {
-    //       isDelivered: true,
-    //       isReaded: true,
-    //       isEdited: false,
-    //     },
-    //   },
-    // });
-    // this.messagesContainer.append([message, message2, message3]);
-    // this.messagesContainer.node.scrollTop = this.messagesContainer.node.scrollHeight;
+  public appendMessage(message: Message): void {
+    this.messagesContainer.append(message);
+    this.messageScrollTop();
+  }
+
+  public clearAllMessage(): void {
+    this.messagesContainer.destroyChildren();
+    this.messageScrollTop();
+  }
+
+  public messageScrollTop(): void {
+    this.messagesContainer.node.scrollTop = this.messagesContainer.node.scrollHeight;
   }
 
   private setDisabledForm(isDisabled: boolean): void {

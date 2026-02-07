@@ -106,6 +106,19 @@ export interface IThirdPartyResponse {
   user: IUserState;
 }
 
+export interface IMessageData {
+  id: string;
+  from: string;
+  to: string;
+  text: string;
+  datetime: number;
+  status: {
+    isDelivered: boolean;
+    isReaded: boolean;
+    isEdited: boolean;
+  };
+}
+
 export interface IMessageRequest extends IDefaultResponse {
   id: string;
   type: 'MSG_SEND';
@@ -114,6 +127,14 @@ export interface IMessageRequest extends IDefaultResponse {
       to: string;
       text: string;
     };
+  };
+}
+
+export interface IMessageResponse extends IDefaultResponse {
+  id: string;
+  type: 'MSG_SEND';
+  payload: {
+    message: IMessageData;
   };
 }
 

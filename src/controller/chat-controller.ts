@@ -1,7 +1,11 @@
-import type { IContact, IMessageRequest } from '@/common/types/types';
-import { chatEmitter } from '@/common/utils/emitter';
+import type { IContact, IMessageData, IMessageRequest, IMessageResponse } from '@/common/types/types';
 import type { Chat } from '@/components/features/chat/chat';
+
+import { appEmitter, chatEmitter } from '@/common/utils/emitter';
 import { webSocketService } from '@/service/socket';
+
+import { Message } from '@/components/features/message/message';
+import { authService } from '@/service/auth';
 
 export class ChatController {
   private view: Chat;
@@ -15,6 +19,7 @@ export class ChatController {
     this.view = view;
 
     this.initListeners();
+    this.initSocketListeners();
   }
 
   /* ========================================================================== */
@@ -23,15 +28,12 @@ export class ChatController {
 
   public destroy(): void {
     chatEmitter.off('chat:open', this.onChatOpen);
+    appEmitter.off('MSG_SEND', this.onMessageReceive);
   }
 
   /* ========================================================================== */
   /*                               Initialization                               */
   /* ========================================================================== */
-
-  private initSocketListeners(): void {
-    // TODO: subscribe to events
-  }
 
   private initListeners(): void {
     chatEmitter.on<IContact>('chat:open', this.onChatOpen);
@@ -40,18 +42,22 @@ export class ChatController {
     this.view.inputField.addListener('input', this.onInputValidate);
   }
 
+  private initSocketListeners(): void {
+    appEmitter.on<IMessageResponse['payload']>('MSG_SEND', this.onMessageReceive);
+  }
+
   /* ========================================================================== */
   /*                                  Listeners                                 */
   /* ========================================================================== */
 
   private onChatOpen = (contactData: IContact): void => {
     const { login, isLogined } = contactData;
-    console.log(`open chat with: ${login}`);
+    if (!login || this.currentContact.login === login) return;
 
-    if (login) {
-      this.view.setChatContact(login, isLogined);
-      this.currentContact = contactData;
-    }
+    this.currentContact = contactData;
+
+    this.view.setChatContact(login, isLogined);
+    this.view.clearAllMessage();
   };
 
   private onSendMessage = (event: Event): void => {
@@ -81,4 +87,33 @@ export class ChatController {
     this.view.sendButton.setDisabled(isEmpty);
     console.log(isEmpty);
   };
+
+  private onMessageReceive = (payload: IMessageResponse['payload']): void => {
+    const messageData = payload.message;
+
+    const isFromCurrent = messageData.from === this.currentContact.login;
+    const isToCurrent = messageData.to === this.currentContact.login;
+
+    if (isFromCurrent || isToCurrent) {
+      this.renderMessage(messageData);
+    }
+  };
+
+  /* ========================================================================== */
+  /*                                Utils Methods                               */
+  /* ========================================================================== */
+
+  private renderMessage(messageData: IMessageData): void {
+    const isMine = messageData.from === authService.getUserLogin();
+
+    const messageElement = new Message({
+      messageAttrs: {
+        isMine,
+        ...messageData,
+      },
+    });
+
+    this.view.appendMessage(messageElement);
+    this.view.messageScrollTop();
+  }
 }

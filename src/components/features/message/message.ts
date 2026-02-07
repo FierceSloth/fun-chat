@@ -26,14 +26,27 @@ export class Message extends Component {
 
     this.addClass(this.props.isMine ? styles.outgoing : styles.incoming);
 
-    const header = this.renderHeader();
-    const body = this.renderBody();
+    if (!this.props.isMine) {
+      const sender = this.renderSender();
+      this.append(sender);
+    }
+    const info = this.renderInfo();
+    const content = this.renderContent();
 
-    this.append([header, body]);
+    this.append([content, info]);
   }
 
-  private renderHeader(): Component {
-    const { from, datetime, status, isMine } = this.props;
+  private renderSender(): Component {
+    const senderElement = new Component({
+      tag: 'span',
+      className: styles.sender,
+      text: this.props.from,
+    });
+    return senderElement;
+  }
+
+  private renderInfo(): Component {
+    const { datetime, status, isMine } = this.props;
 
     const header = new Component({ className: styles.header });
 
@@ -58,15 +71,6 @@ export class Message extends Component {
 
     const infoGroup = new Component({ className: styles.infoGroup });
 
-    if (!isMine) {
-      const senderElement = new Component({
-        tag: 'span',
-        className: styles.sender,
-        text: from,
-      });
-      infoGroup.append(senderElement);
-    }
-
     if (status.isEdited) {
       const editedLabel = new Component({
         tag: 'span',
@@ -90,7 +94,7 @@ export class Message extends Component {
     return header;
   }
 
-  private renderBody(): Component {
+  private renderContent(): Component {
     return new Component({
       tag: 'div',
       className: styles.content,

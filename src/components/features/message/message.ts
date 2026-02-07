@@ -27,16 +27,16 @@ export class Message extends Component {
     this.addClass(this.props.isMine ? styles.outgoing : styles.incoming);
 
     if (!this.props.isMine) {
-      const sender = this.renderSender();
+      const sender = this.buildSender();
       this.append(sender);
     }
-    const info = this.renderInfo();
-    const content = this.renderContent();
+    const info = this.buildInfo();
+    const content = this.buildContent();
 
     this.append([content, info]);
   }
 
-  private renderSender(): Component {
+  private buildSender(): Component {
     const senderElement = new Component({
       tag: 'span',
       className: styles.sender,
@@ -45,7 +45,7 @@ export class Message extends Component {
     return senderElement;
   }
 
-  private renderInfo(): Component {
+  private buildInfo(): Component {
     const { datetime, status, isMine } = this.props;
 
     const header = new Component({ className: styles.header });
@@ -94,7 +94,7 @@ export class Message extends Component {
     return header;
   }
 
-  private renderContent(): Component {
+  private buildContent(): Component {
     return new Component({
       tag: 'div',
       className: styles.content,

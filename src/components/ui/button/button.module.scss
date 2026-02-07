@@ -19,7 +19,7 @@
   user-select: none;
 
   &:hover:not(:disabled) {
-    background-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
   }
 
   &:disabled {

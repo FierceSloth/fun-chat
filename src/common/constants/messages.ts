@@ -20,6 +20,8 @@ export const inputMessages = {
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
+  delete: 'Delete',
+  edit: 'Edit',
 };
 
 export const imageAlts = {

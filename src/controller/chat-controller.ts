@@ -129,7 +129,7 @@ export class ChatController {
       },
     });
 
-    this.view.appendMessage(messageElement);
+    this.view.appendMessage(messageElement, messageData.id, isMine);
 
     if (shouldScroll) {
       this.view.messageScrollTop();

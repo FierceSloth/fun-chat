@@ -5,6 +5,7 @@ import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
 import { inputMessages, textMessages } from '@/common/constants/messages';
 import type { Message } from '@/components/features/message/message';
+import { ContextMenu } from '@/components/features/context-menu/context-menu';
 
 import sendIcon from '@assets/svg/send.svg';
 
@@ -13,6 +14,8 @@ import styles from './chat.module.scss';
 interface IProps extends IComponentChild {}
 
 export class Chat extends GlassCard {
+  public messages: Map<string, Message> = new Map();
+
   public inputField: Input;
   public sendButton: IconButton;
 
@@ -21,8 +24,11 @@ export class Chat extends GlassCard {
   private contactLoginEl: Component;
   private contactStatusEl: Component;
 
+  private contextMenu: ContextMenu;
+
   constructor({ className = [] }: IProps, ...children: Component[]) {
     super({ className: [styles.chat, ...className] }, ...children);
+    this.contextMenu = new ContextMenu({});
 
     this.contactLoginEl = new Component({ className: [styles.text, styles.contactLogin] });
     this.contactStatusEl = new Component({ className: [styles.text, styles.contactStatus] });
@@ -57,13 +63,47 @@ export class Chat extends GlassCard {
     }
   }
 
-  public appendMessage(message: Message): void {
+  public appendMessage(message: Message, id: string, isMine: boolean): void {
     this.messagesContainer.append(message);
+    this.messages.set(id, message);
+
+    if (isMine) {
+      message.addListener('contextmenu', (event) => {
+        event.preventDefault();
+
+        this.contextMenu.open();
+        this.contextMenu.setMessageId(id);
+
+        this.contextMenu.node.style.left = `${event.clientX}px`;
+        this.contextMenu.node.style.top = `${event.clientY}px`;
+      });
+
+      message.addListener('mouseleave', (event: MouseEvent) => {
+        const target = event.relatedTarget as Node;
+        if (this.contextMenu.node.contains(target)) {
+          return;
+        }
+
+        this.contextMenu.close();
+      });
+    }
   }
 
   public clearAllMessage(): void {
     this.messagesContainer.destroyChildren();
+    this.messages.clear();
+    this.contextMenu.close();
+
     this.messageScrollTop();
+  }
+
+  public deleteMessage(id: string): void {
+    const message = this.messages.get(id);
+
+    if (message) {
+      message.destroy();
+      this.messages.delete(id);
+    }
   }
 
   public messageScrollTop(): void {

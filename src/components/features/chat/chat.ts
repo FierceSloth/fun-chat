@@ -59,7 +59,6 @@ export class Chat extends GlassCard {
 
   public appendMessage(message: Message): void {
     this.messagesContainer.append(message);
-    this.messageScrollTop();
   }
 
   public clearAllMessage(): void {

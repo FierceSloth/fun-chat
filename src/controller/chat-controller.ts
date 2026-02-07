@@ -1,4 +1,4 @@
-import type { IContact, IMessageData, IMessageRequest, IMessageResponse } from '@/common/types/types';
+import type { IContact, IHistoryResponse, IMessageData, IMessageRequest, IMessageResponse } from '@/common/types/types';
 import type { Chat } from '@/components/features/chat/chat';
 
 import { appEmitter, chatEmitter } from '@/common/utils/emitter';
@@ -29,6 +29,7 @@ export class ChatController {
   public destroy(): void {
     chatEmitter.off('chat:open', this.onChatOpen);
     appEmitter.off('MSG_SEND', this.onMessageReceive);
+    appEmitter.off('MSG_FROM_USER', this.onHistoryReceive);
   }
 
   /* ========================================================================== */
@@ -44,6 +45,7 @@ export class ChatController {
 
   private initSocketListeners(): void {
     appEmitter.on<IMessageResponse['payload']>('MSG_SEND', this.onMessageReceive);
+    appEmitter.on<IHistoryResponse['payload']>('MSG_FROM_USER', this.onHistoryReceive);
   }
 
   /* ========================================================================== */
@@ -58,6 +60,12 @@ export class ChatController {
 
     this.view.setChatContact(login, isLogined);
     this.view.clearAllMessage();
+
+    webSocketService.send('MSG_FROM_USER', {
+      user: {
+        login,
+      },
+    });
   };
 
   private onSendMessage = (event: Event): void => {
@@ -99,11 +107,19 @@ export class ChatController {
     }
   };
 
+  private onHistoryReceive = (payload: IHistoryResponse['payload']): void => {
+    const messages = payload.messages;
+    messages.forEach((message) => {
+      this.renderMessage(message, false);
+    });
+    this.view.messageScrollTop();
+  };
+
   /* ========================================================================== */
   /*                                Utils Methods                               */
   /* ========================================================================== */
 
-  private renderMessage(messageData: IMessageData): void {
+  private renderMessage(messageData: IMessageData, shouldScroll = true): void {
     const isMine = messageData.from === authService.getUserLogin();
 
     const messageElement = new Message({
@@ -114,6 +130,9 @@ export class ChatController {
     });
 
     this.view.appendMessage(messageElement);
-    this.view.messageScrollTop();
+
+    if (shouldScroll) {
+      this.view.messageScrollTop();
+    }
   }
 }

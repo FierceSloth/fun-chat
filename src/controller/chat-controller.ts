@@ -1,4 +1,11 @@
-import type { IContact, IHistoryResponse, IMessageData, IMessageRequest, IMessageResponse } from '@/common/types/types';
+import type {
+  IContact,
+  IDeleteResponse,
+  IHistoryResponse,
+  IMessageData,
+  IMessageRequest,
+  IMessageResponse,
+} from '@/common/types/types';
 import type { Chat } from '@/components/features/chat/chat';
 
 import { appEmitter, chatEmitter } from '@/common/utils/emitter';
@@ -28,8 +35,11 @@ export class ChatController {
 
   public destroy(): void {
     chatEmitter.off('chat:open', this.onChatOpen);
+
     appEmitter.off('MSG_SEND', this.onMessageReceive);
     appEmitter.off('MSG_FROM_USER', this.onHistoryReceive);
+
+    appEmitter.off('MSG_DELETE', this.onMessageDelete);
   }
 
   /* ========================================================================== */
@@ -41,11 +51,16 @@ export class ChatController {
 
     this.view.sendButton.addListener('click', this.onSendMessage);
     this.view.inputField.addListener('input', this.onInputValidate);
+
+    this.view.contextMenu.editButton.addListener('click', this.onEditClick);
+    this.view.contextMenu.deleteButton.addListener('click', this.onDeleteClick);
   }
 
   private initSocketListeners(): void {
     appEmitter.on<IMessageResponse['payload']>('MSG_SEND', this.onMessageReceive);
     appEmitter.on<IHistoryResponse['payload']>('MSG_FROM_USER', this.onHistoryReceive);
+
+    appEmitter.on<IDeleteResponse['payload']>('MSG_DELETE', this.onMessageDelete);
   }
 
   /* ========================================================================== */
@@ -93,8 +108,25 @@ export class ChatController {
     const isEmpty = value.length <= 0;
 
     this.view.sendButton.setDisabled(isEmpty);
-    console.log(isEmpty);
   };
+
+  private onDeleteClick = (): void => {
+    const messageId = this.view.contextMenu.messageId;
+    if (!messageId) return;
+
+    webSocketService.send('MSG_DELETE', {
+      message: {
+        id: messageId,
+      },
+    });
+    this.view.contextMenu.close();
+  };
+
+  private onEditClick = (): void => {};
+
+  /* ========================================================================== */
+  /*                              Socket Listeners                              */
+  /* ========================================================================== */
 
   private onMessageReceive = (payload: IMessageResponse['payload']): void => {
     const messageData = payload.message;
@@ -113,6 +145,10 @@ export class ChatController {
       this.renderMessage(message, false);
     });
     this.view.messageScrollTop();
+  };
+
+  private onMessageDelete = (payload: IDeleteResponse['payload']): void => {
+    this.view.deleteMessage(payload.message.id);
   };
 
   /* ========================================================================== */

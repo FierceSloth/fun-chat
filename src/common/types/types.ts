@@ -156,6 +156,29 @@ export interface IHistoryResponse extends IDefaultResponse {
   };
 }
 
+export interface IDeleteRequest extends IDefaultResponse {
+  id: string;
+  type: 'MSG_DELETE';
+  payload: {
+    message: {
+      id: string;
+    };
+  };
+}
+
+export interface IDeleteResponse extends IDefaultResponse {
+  id: string;
+  type: 'MSG_DELETE';
+  payload: {
+    message: {
+      id: string;
+      status: {
+        isDeleted: boolean;
+      };
+    };
+  };
+}
+
 /* ========================================================================== */
 /*                            Validation Interfaces                           */
 /* ========================================================================== */

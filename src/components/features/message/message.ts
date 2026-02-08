@@ -36,6 +36,23 @@ export class Message extends Component {
     this.append([content, info]);
   }
 
+  /* ========================================================================== */
+  /*                               Destroy Method                               */
+  /* ========================================================================== */
+
+  public destroy(): void {
+    const animationDuration = 400;
+    this.addClass(styles.deleted);
+
+    setTimeout(() => {
+      this.node.remove();
+    }, animationDuration);
+  }
+
+  /* ========================================================================== */
+  /*                                Build Methods                               */
+  /* ========================================================================== */
+
   private buildSender(): Component {
     const senderElement = new Component({
       tag: 'span',
@@ -101,6 +118,10 @@ export class Message extends Component {
       text: this.props.text,
     });
   }
+
+  /* ========================================================================== */
+  /*                                Utils Methods                               */
+  /* ========================================================================== */
 
   private getStatusText(status: IProps['messageAttrs']['status']): string {
     if (status.isReaded) return '✓✓';

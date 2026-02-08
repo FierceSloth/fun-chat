@@ -9,3 +9,8 @@ export enum DefaultPath {
   EMPTY = '',
   SLASH = '/',
 }
+
+export enum StatusMessages {
+  StatusOnline = 'Online',
+  StatusOffline = 'Offline',
+}

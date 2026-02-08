@@ -3,11 +3,6 @@ export const pageTitleMessages = {
   main: 'Fun Chat',
 };
 
-export const textMessages = {
-  statusOnline: 'Online',
-  statusOffline: 'Offline',
-};
-
 export const inputMessages = {
   userPlaceholder: 'Enter username',
   passwordPlaceholder: 'Enter password',

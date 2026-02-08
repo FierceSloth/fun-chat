@@ -2,7 +2,7 @@ import type { IComponentChild } from '@/common/types/types';
 import { Component } from '@/common/component';
 
 import styles from './user-item.module.scss';
-import { textMessages } from '@/common/constants/messages';
+import { StatusMessages } from '@/common/enums/enums';
 
 interface IProps extends IComponentChild {
   login: string;
@@ -40,9 +40,9 @@ export class UserItem extends Component {
     this.statusEl.toggleClass(styles.offline, !isLogined);
 
     if (isLogined) {
-      this.statusEl.setText(`● ${textMessages.statusOnline}`);
+      this.statusEl.setText(`● ${StatusMessages.StatusOnline}`);
     } else {
-      this.statusEl.setText(`● ${textMessages.statusOffline}`);
+      this.statusEl.setText(`● ${StatusMessages.StatusOffline}`);
     }
   }
 

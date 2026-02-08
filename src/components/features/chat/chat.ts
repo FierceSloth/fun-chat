@@ -1,11 +1,12 @@
 import type { IComponentChild } from '@/common/types/types';
+import type { Message } from '@/components/features/message/message';
 import { Component } from '@/common/component';
 import { Input } from '@/components/ui/input/input';
 import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
-import { inputMessages, textMessages } from '@/common/constants/messages';
-import type { Message } from '@/components/features/message/message';
+import { inputMessages } from '@/common/constants/messages';
 import { ContextMenu } from '@/components/features/context-menu/context-menu';
+import { StatusMessages } from '@/common/enums/enums';
 
 import sendIcon from '@assets/svg/send.svg';
 
@@ -21,10 +22,10 @@ export class Chat extends GlassCard {
 
   public messagesContainer: Component;
 
+  public contextMenu: ContextMenu;
+
   private contactLoginEl: Component;
   private contactStatusEl: Component;
-
-  private contextMenu: ContextMenu;
 
   constructor({ className = [] }: IProps, ...children: Component[]) {
     super({ className: [styles.chat, ...className] }, ...children);
@@ -57,9 +58,9 @@ export class Chat extends GlassCard {
     this.contactStatusEl.toggleClass(styles.offline, !isLogined);
 
     if (isLogined) {
-      this.contactStatusEl.setText(textMessages.statusOnline);
+      this.contactStatusEl.setText(StatusMessages.StatusOnline);
     } else {
-      this.contactStatusEl.setText(textMessages.statusOffline);
+      this.contactStatusEl.setText(StatusMessages.StatusOffline);
     }
   }
 

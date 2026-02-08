@@ -68,6 +68,4 @@ export const userLabels = {
 
 export const userMessageStatus = {
   edited: 'edited',
-  sent: 'sent',
-  read: 'read',
 };

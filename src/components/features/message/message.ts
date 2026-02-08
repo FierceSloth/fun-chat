@@ -1,7 +1,13 @@
 import type { IComponentChild } from '@/common/types/types';
 import { Component } from '@/common/component';
-import styles from './message.module.scss';
 import { userMessageStatus } from '@/common/constants/messages';
+import { MessageStatus } from '@/common/enums/enums';
+
+import checkMark from '@assets/svg/check-mark.svg';
+import doubleCheckMark from '@assets/svg/double-check-mark.svg';
+import waitMark from '@assets/svg/wait-mark.svg';
+
+import styles from './message.module.scss';
 
 interface IProps extends IComponentChild {
   messageAttrs: {
@@ -46,9 +52,20 @@ export class Message extends Component {
   /*                               Public Methods                               */
   /* ========================================================================== */
 
-  public updateContent(newText: string): void {
+  public editText(newText: string): void {
     this.props.text = newText;
     this.props.status.isEdited = true;
+
+    this.renderMessage();
+  }
+
+  public setStatus(status: MessageStatus): void {
+    if (status === MessageStatus.DELIVER) {
+      this.props.status.isDelivered = true;
+    }
+    if (status === MessageStatus.READ) {
+      this.props.status.isReaded = true;
+    }
 
     this.renderMessage();
   }
@@ -113,9 +130,11 @@ export class Message extends Component {
 
     if (isMine) {
       const statusElement = new Component({
-        tag: 'span',
+        tag: 'img',
         className: styles.statusIcon,
-        text: this.getStatusText(status),
+        attrs: {
+          src: this.getStatusSrc(status),
+        },
       });
       infoGroup.append(statusElement);
     }
@@ -146,21 +165,22 @@ export class Message extends Component {
   /*                                Utils Methods                               */
   /* ========================================================================== */
 
-  private getStatusText(status: IProps['messageAttrs']['status']): string {
-    if (status.isReaded) return '✓✓';
-    if (status.isDelivered) return '✓';
-    return '✕';
+  private getStatusSrc(status: IProps['messageAttrs']['status']): string {
+    if (status.isReaded) return doubleCheckMark;
+    if (status.isDelivered) return checkMark;
+    return waitMark;
   }
 
   private getDateText(datetime: number): string {
     const date = new Date(datetime);
     const now = new Date();
 
-    const isToday = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+    const isToday =
+      date.getDate() === now.getDate() &&
+      date.getMonth() === now.getMonth() &&
+      date.getFullYear() === now.getFullYear();
 
-    let formatted;
-
-    formatted = isToday
+    let formatted = isToday
       ? date.toLocaleTimeString([], {
           hour: '2-digit',
           minute: '2-digit',

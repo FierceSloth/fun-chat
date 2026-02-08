@@ -1,10 +1,12 @@
 import type {
   IContact,
   IDeleteResponse,
+  IDeliveryResponse,
   IEditResponse,
   IHistoryResponse,
   IMessageData,
   IMessageResponse,
+  IReadResponse,
 } from '@/common/types/types';
 import type { Chat } from '@/components/features/chat/chat';
 
@@ -13,6 +15,7 @@ import { webSocketService } from '@/service/socket';
 
 import { Message } from '@/components/features/message/message';
 import { authService } from '@/service/auth';
+import { MessageStatus } from '@/common/enums/enums';
 
 export class ChatController {
   private view: Chat;
@@ -42,6 +45,10 @@ export class ChatController {
     appEmitter.off('MSG_FROM_USER', this.onHistoryReceive);
 
     appEmitter.off('MSG_DELETE', this.onMessageDelete);
+    appEmitter.off('MSG_EDIT', this.onMessageEdit);
+
+    appEmitter.off('MSG_DELIVER', this.onMessageDeliver);
+    appEmitter.off('MSG_READ', this.onMessageRead);
   }
 
   /* ========================================================================== */
@@ -64,6 +71,9 @@ export class ChatController {
 
     appEmitter.on<IDeleteResponse['payload']>('MSG_DELETE', this.onMessageDelete);
     appEmitter.on<IEditResponse['payload']>('MSG_EDIT', this.onMessageEdit);
+
+    appEmitter.on<IReadResponse['payload']>('MSG_READ', this.onMessageRead);
+    appEmitter.on<IDeliveryResponse['payload']>('MSG_DELIVER', this.onMessageDeliver);
   }
 
   /* ========================================================================== */
@@ -158,13 +168,24 @@ export class ChatController {
 
     if (isFromCurrent || isToCurrent) {
       this.renderMessage(messageData);
+
+      const isMine = messageData.from === authService.getUserLogin();
+      if (!isMine) {
+        this.setMessageRead(messageData.id);
+      }
     }
   };
 
   private onHistoryReceive = (payload: IHistoryResponse['payload']): void => {
     const messages = payload.messages;
+    const myLogin = authService.getUserLogin();
+
     messages.forEach((message) => {
       this.renderMessage(message, false);
+
+      if (message.from !== myLogin && !message.status.isReaded) {
+        this.setMessageRead(message.id);
+      }
     });
     this.view.messageScrollTop();
   };
@@ -175,6 +196,14 @@ export class ChatController {
 
   private onMessageEdit = (payload: IEditResponse['payload']): void => {
     this.view.editMessage(payload.message.id, payload.message.text);
+  };
+
+  private onMessageDeliver = (payload: IDeliveryResponse['payload']): void => {
+    this.view.setMessageStatus(payload.message.id, MessageStatus.DELIVER);
+  };
+
+  private onMessageRead = (payload: IReadResponse['payload']): void => {
+    this.view.setMessageStatus(payload.message.id, MessageStatus.READ);
   };
 
   /* ========================================================================== */
@@ -196,5 +225,13 @@ export class ChatController {
     if (shouldScroll) {
       this.view.messageScrollTop();
     }
+  }
+
+  private setMessageRead(messageId: string): void {
+    webSocketService.send('MSG_READ', {
+      message: {
+        id: messageId,
+      },
+    });
   }
 }

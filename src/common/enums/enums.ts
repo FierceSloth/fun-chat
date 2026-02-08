@@ -14,3 +14,8 @@ export enum StatusMessages {
   StatusOnline = 'Online',
   StatusOffline = 'Offline',
 }
+
+export enum MessageStatus {
+  DELIVER = 'deliver',
+  READ = 'read',
+}

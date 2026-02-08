@@ -104,7 +104,7 @@ export class UserListController {
       if (user.isLogined) {
         onlineUsers.push(user);
       } else {
-        offlineUsers.unshift(user);
+        offlineUsers.push(user);
       }
     });
 

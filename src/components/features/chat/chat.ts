@@ -6,6 +6,7 @@ import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
 import { inputMessages } from '@/common/constants/messages';
 import { ContextMenu } from '@/components/features/context-menu/context-menu';
+import type { MessageStatus } from '@/common/enums/enums';
 import { StatusMessages } from '@/common/enums/enums';
 
 import sendIcon from '@assets/svg/send.svg';
@@ -49,6 +50,10 @@ export class Chat extends GlassCard {
 
     this.setDisabledForm(true);
   }
+
+  /* ========================================================================== */
+  /*                                Chat Methods                                */
+  /* ========================================================================== */
 
   public setChatContact(login: string, isLogined: boolean): void {
     this.inputField.setDisabled(false);
@@ -99,6 +104,10 @@ export class Chat extends GlassCard {
     this.messageScrollTop();
   }
 
+  /* ========================================================================== */
+  /*                               Message Methods                              */
+  /* ========================================================================== */
+
   public deleteMessage(id: string): void {
     const message = this.messages.get(id);
 
@@ -112,9 +121,21 @@ export class Chat extends GlassCard {
     const message = this.messages.get(id);
 
     if (message) {
-      message.updateContent(text);
+      message.editText(text);
     }
   }
+
+  public setMessageStatus(id: string, status: MessageStatus): void {
+    const message = this.messages.get(id);
+
+    if (message) {
+      message.setStatus(status);
+    }
+  }
+
+  /* ========================================================================== */
+  /*                                Utils Methods                               */
+  /* ========================================================================== */
 
   public messageScrollTop(): void {
     this.messagesContainer.node.scrollTop = this.messagesContainer.node.scrollHeight;

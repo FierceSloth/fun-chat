@@ -204,6 +204,42 @@ export interface IEditResponse extends IDefaultResponse {
   };
 }
 
+export interface IDeliveryResponse extends IDefaultResponse {
+  id: null;
+  type: 'MSG_DELIVER';
+  payload: {
+    message: {
+      id: string;
+      status: {
+        isDelivered: boolean;
+      };
+    };
+  };
+}
+
+export interface IReadRequest extends IDefaultResponse {
+  id: string;
+  type: 'MSG_READ';
+  payload: {
+    message: {
+      id: string;
+    };
+  };
+}
+
+export interface IReadResponse extends IDefaultResponse {
+  id: string;
+  type: 'MSG_READ';
+  payload: {
+    message: {
+      id: string;
+      status: {
+        isReaded: boolean;
+      };
+    };
+  };
+}
+
 /* ========================================================================== */
 /*                            Validation Interfaces                           */
 /* ========================================================================== */

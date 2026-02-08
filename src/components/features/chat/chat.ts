@@ -75,7 +75,8 @@ export class Chat extends GlassCard {
         this.contextMenu.open();
         this.contextMenu.setMessageId(id);
 
-        this.contextMenu.node.style.left = `${event.clientX}px`;
+        const contextMenuWidth = this.contextMenu.node.offsetWidth;
+        this.contextMenu.node.style.left = `${event.clientX - contextMenuWidth}px`;
         this.contextMenu.node.style.top = `${event.clientY}px`;
       });
 
@@ -107,8 +108,22 @@ export class Chat extends GlassCard {
     }
   }
 
+  public editMessage(id: string, text: string): void {
+    const message = this.messages.get(id);
+
+    if (message) {
+      message.updateContent(text);
+    }
+  }
+
   public messageScrollTop(): void {
     this.messagesContainer.node.scrollTop = this.messagesContainer.node.scrollHeight;
+  }
+
+  public getMessageText(id: string): string | null {
+    const message = this.messages.get(id);
+    if (!message) return null;
+    return message.getText();
   }
 
   private setDisabledForm(isDisabled: boolean): void {

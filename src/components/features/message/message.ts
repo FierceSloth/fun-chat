@@ -26,14 +26,7 @@ export class Message extends Component {
 
     this.addClass(this.props.isMine ? styles.outgoing : styles.incoming);
 
-    if (!this.props.isMine) {
-      const sender = this.buildSender();
-      this.append(sender);
-    }
-    const info = this.buildInfo();
-    const content = this.buildContent();
-
-    this.append([content, info]);
+    this.renderMessage();
   }
 
   /* ========================================================================== */
@@ -50,8 +43,36 @@ export class Message extends Component {
   }
 
   /* ========================================================================== */
+  /*                               Public Methods                               */
+  /* ========================================================================== */
+
+  public updateContent(newText: string): void {
+    this.props.text = newText;
+    this.props.status.isEdited = true;
+
+    this.renderMessage();
+  }
+
+  public getText(): string {
+    return this.props.text;
+  }
+
+  /* ========================================================================== */
   /*                                Build Methods                               */
   /* ========================================================================== */
+
+  private renderMessage(): void {
+    this.destroyChildren();
+
+    if (!this.props.isMine) {
+      const sender = this.buildSender();
+      this.append(sender);
+    }
+    const info = this.buildInfo();
+    const content = this.buildContent();
+
+    this.append([content, info]);
+  }
 
   private buildSender(): Component {
     const senderElement = new Component({
@@ -89,11 +110,7 @@ export class Message extends Component {
     const infoGroup = new Component({ className: styles.infoGroup });
 
     if (status.isEdited) {
-      const editedLabel = new Component({
-        tag: 'span',
-        className: styles.edited,
-        text: userMessageStatus.edited,
-      });
+      const editedLabel = this.buildEditedLabel();
       infoGroup.append(editedLabel);
     }
 
@@ -117,6 +134,15 @@ export class Message extends Component {
       className: styles.content,
       text: this.props.text,
     });
+  }
+
+  private buildEditedLabel(): Component {
+    const editedLabel = new Component({
+      tag: 'span',
+      className: styles.edited,
+      text: userMessageStatus.edited,
+    });
+    return editedLabel;
   }
 
   /* ========================================================================== */

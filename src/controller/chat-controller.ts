@@ -1,9 +1,9 @@
 import type {
   IContact,
   IDeleteResponse,
+  IEditResponse,
   IHistoryResponse,
   IMessageData,
-  IMessageRequest,
   IMessageResponse,
 } from '@/common/types/types';
 import type { Chat } from '@/components/features/chat/chat';
@@ -21,6 +21,8 @@ export class ChatController {
     login: null,
     isLogined: false,
   };
+
+  private editingMessageId: string | null = null;
 
   constructor(view: Chat) {
     this.view = view;
@@ -61,6 +63,7 @@ export class ChatController {
     appEmitter.on<IHistoryResponse['payload']>('MSG_FROM_USER', this.onHistoryReceive);
 
     appEmitter.on<IDeleteResponse['payload']>('MSG_DELETE', this.onMessageDelete);
+    appEmitter.on<IEditResponse['payload']>('MSG_EDIT', this.onMessageEdit);
   }
 
   /* ========================================================================== */
@@ -87,17 +90,25 @@ export class ChatController {
     event.preventDefault();
 
     const messageText = this.view.inputField.getValue();
-
     if (!messageText || !this.currentContact.login) return;
 
-    const payload: IMessageRequest['payload'] = {
-      message: {
-        to: this.currentContact.login,
-        text: messageText,
-      },
-    };
+    if (this.editingMessageId) {
+      webSocketService.send('MSG_EDIT', {
+        message: {
+          id: this.editingMessageId,
+          text: messageText,
+        },
+      });
 
-    webSocketService.send('MSG_SEND', payload);
+      this.editingMessageId = null;
+    } else {
+      webSocketService.send('MSG_SEND', {
+        message: {
+          to: this.currentContact.login,
+          text: messageText,
+        },
+      });
+    }
 
     this.view.inputField.setValue('');
     this.view.sendButton.setDisabled(true);
@@ -122,7 +133,18 @@ export class ChatController {
     this.view.contextMenu.close();
   };
 
-  private onEditClick = (): void => {};
+  private onEditClick = (): void => {
+    const messageId = this.view.contextMenu.messageId;
+    if (!messageId) return;
+
+    const messageText = this.view.getMessageText(messageId);
+    if (!messageText) return;
+
+    this.view.inputField.setValue(messageText);
+    this.editingMessageId = messageId;
+
+    this.view.contextMenu.close();
+  };
 
   /* ========================================================================== */
   /*                              Socket Listeners                              */
@@ -149,6 +171,10 @@ export class ChatController {
 
   private onMessageDelete = (payload: IDeleteResponse['payload']): void => {
     this.view.deleteMessage(payload.message.id);
+  };
+
+  private onMessageEdit = (payload: IEditResponse['payload']): void => {
+    this.view.editMessage(payload.message.id, payload.message.text);
   };
 
   /* ========================================================================== */

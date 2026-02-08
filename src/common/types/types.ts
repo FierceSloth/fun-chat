@@ -179,6 +179,31 @@ export interface IDeleteResponse extends IDefaultResponse {
   };
 }
 
+export interface IEditRequest extends IDefaultResponse {
+  id: string;
+  type: 'MSG_EDIT';
+  payload: {
+    message: {
+      id: string;
+      text: string;
+    };
+  };
+}
+
+export interface IEditResponse extends IDefaultResponse {
+  id: string;
+  type: 'MSG_EDIT';
+  payload: {
+    message: {
+      id: string;
+      text: string;
+      status: {
+        isEdited: boolean;
+      };
+    };
+  };
+}
+
 /* ========================================================================== */
 /*                            Validation Interfaces                           */
 /* ========================================================================== */

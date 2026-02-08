@@ -92,10 +92,7 @@ export class Message extends Component {
     /*                                    Time                                    */
     /* ========================================================================== */
 
-    const formattedTime = new Date(datetime).toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    const formattedTime = this.getDateText(datetime);
 
     const timeElement = new Component({
       tag: 'span',
@@ -153,5 +150,28 @@ export class Message extends Component {
     if (status.isReaded) return '✓✓';
     if (status.isDelivered) return '✓';
     return '✕';
+  }
+
+  private getDateText(datetime: number): string {
+    const date = new Date(datetime);
+    const now = new Date();
+
+    const isToday = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+
+    let formatted;
+
+    formatted = isToday
+      ? date.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      : date.toLocaleString([], {
+          day: 'numeric',
+          month: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+
+    return formatted;
   }
 }

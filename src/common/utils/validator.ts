@@ -1,9 +1,9 @@
-import { maxInputLength, minPasswordLength, minUserNameLength, userNameRegex } from '@constants/constants';
+import { maxInputLength, minPasswordLength, minUserNameLength, USER_NAME_REGEX } from '@constants/constants';
 import { validatorMessages } from '@constants/messages';
 import type { IValidateResult } from '@app-types/types';
 
 export function userValidator(value: string): IValidateResult {
-  const rules = [
+  const brokenRules = [
     {
       condition: (name: string): boolean => name.length === 0,
       errorMessage: validatorMessages.username.required,
@@ -21,15 +21,15 @@ export function userValidator(value: string): IValidateResult {
       errorMessage: validatorMessages.username.maxLength,
     },
     {
-      condition: (name: string): boolean => !userNameRegex.test(name),
+      condition: (name: string): boolean => !USER_NAME_REGEX.test(name),
       errorMessage: validatorMessages.username.invalidChars,
     },
   ];
 
-  const brokenRule = rules.find((rule) => rule.condition(value));
+  const firstBrokenRule = brokenRules.find((rule) => rule.condition(value));
 
-  if (brokenRule) {
-    return { isValid: false, errorMessage: brokenRule.errorMessage };
+  if (firstBrokenRule) {
+    return { isValid: false, errorMessage: firstBrokenRule.errorMessage };
   }
 
   return { isValid: true };

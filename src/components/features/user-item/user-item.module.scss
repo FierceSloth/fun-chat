@@ -3,19 +3,21 @@
 .userItem {
   width: 100%;
   display: flex;
+  align-items: center;
   gap: 10px;
 
   padding: 7px;
   border-radius: 15px;
 
   user-select: none;
+  cursor: pointer;
 
   &:hover {
     background: rgb(from var(--color-primary) r g b / 0.07);
   }
 
   &.active {
-    background: rgb(from var(--color-primary-hover) r g b / 0.3);
+    background: rgb(from var(--color-primary-hover) r g b / 0.2);
   }
 }
 
@@ -73,5 +75,21 @@
 
   &.offline {
     color: var(--text-muted);
+  }
+}
+
+.counter {
+  @include glass-secondary(0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+
+  width: 30px;
+  height: 30px;
+
+  &.hide {
+    display: none;
   }
 }

@@ -3,22 +3,20 @@ export const pageTitleMessages = {
   main: 'Fun Chat',
 };
 
-export const textMessages = {
-  statusOnline: '● Online',
-  statusOffline: '● Offline',
-};
-
 export const inputMessages = {
   userPlaceholder: 'Enter username',
   passwordPlaceholder: 'Enter password',
   userLabel: 'Username',
   passwordLabel: 'Password',
   searchPlaceholder: 'Search',
+  messagePlaceholder: 'Write a message…',
 };
 
 export const buttonMessages = {
   about: 'About',
   login: 'Log in',
+  delete: 'Delete',
+  edit: 'Edit',
 };
 
 export const imageAlts = {
@@ -53,6 +51,11 @@ export const defaultErrorMessages = {
   incorrectPassword: 'incorrect password',
 };
 
+export const chatInfoMessages = {
+  noUser: 'Select a user to send the message...',
+  noMessages: 'Write your first message...',
+};
+
 export const footerMessages = {
   rssLink: 'RSS School',
   githubLink: 'FierceSloth',
@@ -64,4 +67,10 @@ export const footerMessages = {
   },
 };
 
-export const defualtUserName = 'Guest';
+export const userLabels = {
+  guest: 'Guest',
+};
+
+export const userMessageStatus = {
+  edited: 'edited',
+};

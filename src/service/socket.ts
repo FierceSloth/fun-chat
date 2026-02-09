@@ -31,10 +31,10 @@ class SocketService {
     this.socket.addEventListener('close', this.onClose);
   }
 
-  public send(type: SocketEvents, payload: unknown): void {
+  public send(type: SocketEvents, payload: unknown, requestId?: string): void {
     if (this.socket && this.socket.readyState === WebSocket.OPEN && !this.isRestoringSession) {
       const messages: IDefaultResponse = {
-        id: String(Date.now() * Math.random()),
+        id: requestId || String(Date.now() * Math.random()),
         type,
         payload,
       };
@@ -80,7 +80,11 @@ class SocketService {
         this.clearQueue();
       }
 
-      appEmitter.emit(data.type, data.payload);
+      if (typeof data.payload === 'object' && data.payload !== null) {
+        appEmitter.emit(data.type, { ...data.payload, responseId: data.id });
+      } else {
+        appEmitter.emit(data.type, data.payload);
+      }
     } catch (error) {
       console.error('Failed to parse message:', error);
     }

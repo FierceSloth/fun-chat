@@ -117,7 +117,7 @@ export class Chat extends GlassCard {
   public setInfoText(text: string): void {
     this.clearAllMessage();
 
-    const textElement = new Component({ className: styles.text, text: text });
+    const textElement = new Component({ className: [styles.text, styles.info], text: text });
     this.messagesContainer.append(textElement);
 
     this.messagesContainer.addClass(styles.infoMode);

@@ -85,12 +85,13 @@
   }
 
   &.infoMode {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
 
-    & > :first-child {
-      margin-top: 0;
+    .info {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
   }
 }

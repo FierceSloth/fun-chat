@@ -3,4 +3,8 @@
 .card {
   @include glass-base;
   padding: 20px;
+
+  @media (max-width: 800px) {
+    padding: 10px;
+  }
 }

@@ -4,7 +4,7 @@ import { Component } from '@/common/component';
 import { Input } from '@/components/ui/input/input';
 import { GlassCard } from '@/components/layout/glass-card/glass-card';
 import { IconButton } from '@/components/ui/icon-button/icon-button';
-import { inputMessages } from '@/common/constants/messages';
+import { chatInfoMessages, inputMessages } from '@/common/constants/messages';
 import { ContextMenu } from '@/components/features/context-menu/context-menu';
 import type { MessageStatus } from '@/common/enums/enums';
 import { StatusMessages } from '@/common/enums/enums';
@@ -28,6 +28,8 @@ export class Chat extends GlassCard {
   private contactLoginEl: Component;
   private contactStatusEl: Component;
 
+  private isInfoMode = false;
+
   constructor({ className = [] }: IProps, ...children: Component[]) {
     super({ className: [styles.chat, ...className] }, ...children);
     this.contextMenu = new ContextMenu({});
@@ -49,6 +51,7 @@ export class Chat extends GlassCard {
     this.append([header, this.messagesContainer, sendContainer]);
 
     this.setDisabledForm(true);
+    this.setInfoText(chatInfoMessages.noUser);
   }
 
   /* ========================================================================== */
@@ -70,6 +73,12 @@ export class Chat extends GlassCard {
   }
 
   public appendMessage(message: Message, id: string, isMine: boolean): void {
+    if (this.isInfoMode) {
+      this.messagesContainer.destroyChildren();
+      this.messagesContainer.removeClass(styles.infoMode);
+      this.isInfoMode = false;
+    }
+
     this.messagesContainer.append(message);
     this.messages.set(id, message);
 
@@ -100,8 +109,19 @@ export class Chat extends GlassCard {
     this.messagesContainer.destroyChildren();
     this.messages.clear();
     this.contextMenu.close();
+    this.isInfoMode = false;
 
     this.messageScrollTop();
+  }
+
+  public setInfoText(text: string): void {
+    this.clearAllMessage();
+
+    const textElement = new Component({ className: styles.text, text: text });
+    this.messagesContainer.append(textElement);
+
+    this.messagesContainer.addClass(styles.infoMode);
+    this.isInfoMode = true;
   }
 
   /* ========================================================================== */

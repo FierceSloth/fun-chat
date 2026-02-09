@@ -19,6 +19,7 @@ import { MessageStatus } from '@/common/enums/enums';
 import { sentSoundVolume } from '@/common/constants/constants';
 
 import messageSentSrc from '@assets/sounds/message_sent.mp3';
+import { chatInfoMessages } from '@/common/constants/messages';
 
 export class ChatController {
   private view: Chat;
@@ -187,6 +188,8 @@ export class ChatController {
   private onHistoryReceive = (payload: IHistoryResponse['payload']): void => {
     const messages = payload.messages;
     const myLogin = authService.getUserLogin();
+
+    if (messages.length === 0) this.view.setInfoText(chatInfoMessages.noMessages);
 
     messages.forEach((message) => {
       this.renderMessage(message, false);

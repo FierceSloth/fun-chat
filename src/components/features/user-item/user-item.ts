@@ -43,12 +43,13 @@ export class UserItem extends Component {
     } else {
       this.unreadCount = count;
     }
+    this.updateCounterUi();
+  }
 
+  public decrementUnreadCounter(): void {
     if (this.unreadCount > 0) {
-      this.counterEl.removeClass(styles.hide);
-      this.counterEl.setText(String(this.unreadCount));
-    } else {
-      this.counterEl.addClass(styles.hide);
+      this.unreadCount -= 1;
+      this.updateCounterUi();
     }
   }
 
@@ -70,6 +71,15 @@ export class UserItem extends Component {
       this.addClass(styles.active);
     } else {
       this.removeClass(styles.active);
+    }
+  }
+
+  private updateCounterUi(): void {
+    if (this.unreadCount > 0) {
+      this.counterEl.removeClass(styles.hide);
+      this.counterEl.setText(String(this.unreadCount));
+    } else {
+      this.counterEl.addClass(styles.hide);
     }
   }
 }

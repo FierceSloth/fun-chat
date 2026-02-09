@@ -83,6 +83,16 @@
   & > :first-child {
     margin-top: auto;
   }
+
+  &.infoMode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    & > :first-child {
+      margin-top: 0;
+    }
+  }
 }
 
 .sendContainer {

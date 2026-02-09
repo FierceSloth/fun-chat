@@ -51,6 +51,11 @@ export const defaultErrorMessages = {
   incorrectPassword: 'incorrect password',
 };
 
+export const chatInfoMessages = {
+  noUser: 'Select a user to send the message...',
+  noMessages: 'Write your first message...',
+};
+
 export const footerMessages = {
   rssLink: 'RSS School',
   githubLink: 'FierceSloth',

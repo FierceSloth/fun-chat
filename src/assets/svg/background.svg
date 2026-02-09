@@ -10,8 +10,8 @@
       id="bbblurry-filter"
       x="-100%"
       y="-100%"
-      width="400%"
-      height="400%"
+      width="300%"
+      height="300%"
       filterUnits="objectBoundingBox"
       primitiveUnits="userSpaceOnUse"
       color-interpolation-filters="sRGB"
@@ -29,6 +29,6 @@
     </filter>
   </defs>
   <g filter="url(#bbblurry-filter)">
-    <ellipse rx="137" ry="112" cx="399.9750073817387" cy="322.4843652535484" fill="#2563ebff"></ellipse>
+    <ellipse rx="137" ry="100" cx="399.9750073817387" cy="322.4843652535484" fill="#2563ebff"></ellipse>
   </g>
 </svg>

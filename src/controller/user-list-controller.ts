@@ -1,6 +1,8 @@
 import type {
+  IDeleteResponse,
   IGetUsersResponse,
   IMessageResponse,
+  IReadResponse,
   IThirdPartyResponse,
   IUnreadCountResponse,
   IUserState,
@@ -16,13 +18,15 @@ import { notificationSoundVolume } from '@/common/constants/constants';
 import notificationSrc from '@assets/sounds/notification_sound.mp3';
 
 type RequestId = string;
+type UserLogin = string;
 
 export class UserListController {
   private view: UserList;
   private userStates: IUserState[] = [];
 
-  private userItems: Map<string, UserItem> = new Map();
-  private userRequests: Map<RequestId, string> = new Map();
+  private userItems: Map<UserLogin, UserItem> = new Map();
+  private userRequests: Map<RequestId, UserLogin> = new Map();
+  private unreadMessageSenders: Map<RequestId, UserLogin> = new Map();
 
   private activeUserLogin: string | null = null;
 
@@ -52,6 +56,9 @@ export class UserListController {
 
     appEmitter.off('MSG_COUNT_NOT_READED_FROM_USER', this.onUnreadCountReceive);
     appEmitter.off('MSG_SEND', this.onMessageReceiveGlobal);
+
+    appEmitter.off<IDeleteResponse['payload']>('MSG_DELETE', this.onMessageDeleteGlobal);
+    appEmitter.off<IReadResponse['payload']>('MSG_READ', this.onMessageReadGlobal);
   }
 
   /* ========================================================================== */
@@ -120,7 +127,33 @@ export class UserListController {
       this.playSound();
       const userItem = this.userItems.get(message.from);
       if (!userItem) return;
+
       userItem.setUnreadCounter();
+      this.unreadMessageSenders.set(message.id, message.from);
+    }
+  };
+
+  private onMessageDeleteGlobal = (payload: IDeleteResponse['payload']): void => {
+    const id = payload.message.id;
+
+    if (this.unreadMessageSenders.has(id)) {
+      const senderLogin = this.unreadMessageSenders.get(id);
+
+      if (senderLogin) {
+        const userItem = this.userItems.get(senderLogin);
+        if (userItem) {
+          userItem.decrementUnreadCounter();
+        }
+      }
+
+      this.unreadMessageSenders.delete(id);
+    }
+  };
+
+  private onMessageReadGlobal = (payload: IReadResponse['payload']): void => {
+    const id = payload.message.id;
+    if (this.unreadMessageSenders.has(id)) {
+      this.unreadMessageSenders.delete(id);
     }
   };
 
@@ -141,6 +174,9 @@ export class UserListController {
 
     appEmitter.on<IUnreadCountResponse['payload']>('MSG_COUNT_NOT_READED_FROM_USER', this.onUnreadCountReceive);
     appEmitter.on<IMessageResponse['payload']>('MSG_SEND', this.onMessageReceiveGlobal);
+
+    appEmitter.on<IDeleteResponse['payload']>('MSG_DELETE', this.onMessageDeleteGlobal);
+    appEmitter.on<IReadResponse['payload']>('MSG_READ', this.onMessageReadGlobal);
   }
 
   private initSearchListeners(): void {

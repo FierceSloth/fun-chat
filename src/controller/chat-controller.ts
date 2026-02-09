@@ -16,6 +16,9 @@ import { webSocketService } from '@/service/socket';
 import { Message } from '@/components/features/message/message';
 import { authService } from '@/service/auth';
 import { MessageStatus } from '@/common/enums/enums';
+import { sentSoundVolume } from '@/common/constants/constants';
+
+import messageSentSrc from '@assets/sounds/message_sent.mp3';
 
 export class ChatController {
   private view: Chat;
@@ -27,11 +30,15 @@ export class ChatController {
 
   private editingMessageId: string | null = null;
 
+  private messageSentSound = new Audio(messageSentSrc);
+
   constructor(view: Chat) {
     this.view = view;
 
     this.initListeners();
     this.initSocketListeners();
+
+    this.messageSentSound.volume = sentSoundVolume;
   }
 
   /* ========================================================================== */
@@ -120,6 +127,7 @@ export class ChatController {
       });
     }
 
+    this.playSound();
     this.view.inputField.setValue('');
     this.view.sendButton.setDisabled(true);
   };
@@ -233,5 +241,12 @@ export class ChatController {
         id: messageId,
       },
     });
+  }
+
+  private playSound(): void {
+    this.messageSentSound.play().catch((error) => {
+      console.warn('Sound blocked until user interaction:', error);
+    });
+    this.messageSentSound.currentTime = 0;
   }
 }

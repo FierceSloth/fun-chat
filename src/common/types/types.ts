@@ -99,11 +99,19 @@ export interface IAuthenticationResponse extends IDefaultResponse {
 }
 
 export interface IGetUsersResponse {
-  users: IUserState[];
+  id: string;
+  type: 'USER_ACTIVE';
+  payload: {
+    users: IUserState[];
+  };
 }
 
 export interface IThirdPartyResponse {
-  user: IUserState;
+  id: null;
+  type: 'USER_EXTERNAL_LOGIN';
+  payload: {
+    user: IUserState;
+  };
 }
 
 export interface IMessageData {
@@ -237,6 +245,25 @@ export interface IReadResponse extends IDefaultResponse {
         isReaded: boolean;
       };
     };
+  };
+}
+
+export interface IUnreadCountRequest extends IDefaultResponse {
+  id: string;
+  type: 'MSG_COUNT_NOT_READED_FROM_USER';
+  payload: {
+    user: {
+      login: string;
+    };
+  };
+}
+
+export interface IUnreadCountResponse extends IDefaultResponse {
+  id: string;
+  type: 'MSG_COUNT_NOT_READED_FROM_USER';
+  payload: {
+    count: number;
+    responseId: string;
   };
 }
 

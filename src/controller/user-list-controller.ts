@@ -1,15 +1,32 @@
-import type { IGetUsersResponse, IThirdPartyResponse, IUserState } from '@/common/types/types';
+import type {
+  IGetUsersResponse,
+  IMessageResponse,
+  IThirdPartyResponse,
+  IUnreadCountResponse,
+  IUserState,
+} from '@/common/types/types';
+import type { UserList } from '@/components/features/user-list/user-list';
+
 import { appEmitter, chatEmitter } from '@/common/utils/emitter';
 import { UserItem } from '@/components/features/user-item/user-item';
-import type { UserList } from '@/components/features/user-list/user-list';
 import { authService } from '@/service/auth';
 import { webSocketService } from '@/service/socket';
+import { notificationSoundVolume } from '@/common/constants/constants';
+
+import notificationSrc from '@assets/sounds/notification_sound.mp3';
+
+type RequestId = string;
 
 export class UserListController {
   private view: UserList;
-  private users: IUserState[] = [];
+  private userStates: IUserState[] = [];
+
+  private userItems: Map<string, UserItem> = new Map();
+  private userRequests: Map<RequestId, string> = new Map();
 
   private activeUserLogin: string | null = null;
+
+  private notificationSound = new Audio(notificationSrc);
 
   constructor(view: UserList) {
     this.view = view;
@@ -18,6 +35,8 @@ export class UserListController {
     this.initSearchListeners();
 
     this.fetchUsers();
+
+    this.notificationSound.volume = notificationSoundVolume;
   }
 
   /* ========================================================================== */
@@ -27,8 +46,12 @@ export class UserListController {
   public destroy(): void {
     appEmitter.off('USER_ACTIVE', this.onUserActive);
     appEmitter.off('USER_INACTIVE', this.onUserInactive);
+
     appEmitter.off('USER_EXTERNAL_LOGIN', this.onExternalLogin);
     appEmitter.off('USER_EXTERNAL_LOGOUT', this.onExternalLogout);
+
+    appEmitter.off('MSG_COUNT_NOT_READED_FROM_USER', this.onUnreadCountReceive);
+    appEmitter.off('MSG_SEND', this.onMessageReceiveGlobal);
   }
 
   /* ========================================================================== */
@@ -41,12 +64,12 @@ export class UserListController {
   }
 
   private updateUserState(user: IUserState): void {
-    const currentUser = this.users.find((item) => item.login === user.login);
+    const currentUser = this.userStates.find((item) => item.login === user.login);
 
     if (currentUser) {
       currentUser.isLogined = user.isLogined;
     } else {
-      this.users.push(user);
+      this.userStates.push(user);
     }
 
     this.renderList();
@@ -56,27 +79,68 @@ export class UserListController {
   /*                                  Listeners                                 */
   /* ========================================================================== */
 
-  private onUserActive = (payload: IGetUsersResponse): void => {
+  private onUserActive = (payload: IGetUsersResponse['payload']): void => {
     payload.users.forEach((user) => this.updateUserState(user));
   };
 
-  private onUserInactive = (payload: IGetUsersResponse): void => {
+  private onUserInactive = (payload: IGetUsersResponse['payload']): void => {
     payload.users.forEach((user) => this.updateUserState(user));
   };
 
-  private onExternalLogin = (payload: IThirdPartyResponse): void => {
+  private onExternalLogin = (payload: IThirdPartyResponse['payload']): void => {
     this.updateUserState(payload.user);
   };
 
-  private onExternalLogout = (payload: IThirdPartyResponse): void => {
+  private onExternalLogout = (payload: IThirdPartyResponse['payload']): void => {
     this.updateUserState(payload.user);
+  };
+
+  private onUnreadCountReceive = (payload: IUnreadCountResponse['payload']): void => {
+    const id = payload.responseId;
+    const userLogin = this.userRequests.get(id);
+    if (!userLogin) return;
+
+    const userItem = this.userItems.get(userLogin);
+
+    if (userItem) {
+      userItem.setUnreadCounter(payload.count);
+    }
+    this.userRequests.delete(id);
+  };
+
+  private onMessageReceiveGlobal = (payload: IMessageResponse['payload']): void => {
+    const message = payload.message;
+    const myLogin = authService.getUserLogin();
+
+    const isToMe = message.to === myLogin;
+    const isNotFromMe = message.from !== myLogin;
+    const isFromCurrent = message.from === this.activeUserLogin;
+
+    if (isToMe && isNotFromMe && !isFromCurrent) {
+      this.playSound();
+      const userItem = this.userItems.get(message.from);
+      if (!userItem) return;
+      userItem.setUnreadCounter();
+    }
+  };
+
+  private onUserClick = (user: IUserState): void => {
+    if (this.activeUserLogin === user.login) return;
+    this.activeUserLogin = user.login;
+
+    chatEmitter.emit('chat:open', { login: user.login, isLogined: user.isLogined });
+    this.renderList();
   };
 
   private initSocketListeners(): void {
-    appEmitter.on<IGetUsersResponse>('USER_ACTIVE', this.onUserActive);
-    appEmitter.on<IGetUsersResponse>('USER_INACTIVE', this.onUserInactive);
-    appEmitter.on<IThirdPartyResponse>('USER_EXTERNAL_LOGIN', this.onExternalLogin);
-    appEmitter.on<IThirdPartyResponse>('USER_EXTERNAL_LOGOUT', this.onExternalLogout);
+    appEmitter.on<IGetUsersResponse['payload']>('USER_ACTIVE', this.onUserActive);
+    appEmitter.on<IGetUsersResponse['payload']>('USER_INACTIVE', this.onUserInactive);
+
+    appEmitter.on<IThirdPartyResponse['payload']>('USER_EXTERNAL_LOGIN', this.onExternalLogin);
+    appEmitter.on<IThirdPartyResponse['payload']>('USER_EXTERNAL_LOGOUT', this.onExternalLogout);
+
+    appEmitter.on<IUnreadCountResponse['payload']>('MSG_COUNT_NOT_READED_FROM_USER', this.onUnreadCountReceive);
+    appEmitter.on<IMessageResponse['payload']>('MSG_SEND', this.onMessageReceiveGlobal);
   }
 
   private initSearchListeners(): void {
@@ -86,14 +150,15 @@ export class UserListController {
   }
 
   /* ========================================================================== */
-  /*                               Render Methods                               */
+  /*                                Utils Methods                               */
   /* ========================================================================== */
 
   private renderList(): void {
     this.view.clearList();
+    this.userItems.clear();
 
     const searchValue = this.view.searchInput.getValue().toLowerCase() || '';
-    const searchedUsers = this.users.filter((user) => {
+    const searchedUsers = this.userStates.filter((user) => {
       if (user.login === authService.getUserLogin()) return;
       return user.login.toLowerCase().includes(searchValue);
     });
@@ -115,20 +180,30 @@ export class UserListController {
         login: user.login,
         isLogined: user.isLogined,
       });
+      this.userItems.set(user.login, userItem);
 
       if (user.login === this.activeUserLogin) {
         userItem.setActive(true);
+        userItem.setUnreadCounter(0);
+      } else {
+        const randomId = String(Date.now() * Math.random());
+        this.userRequests.set(randomId, user.login);
+
+        webSocketService.send('MSG_COUNT_NOT_READED_FROM_USER', { user: { login: user.login } }, randomId);
       }
 
       userItem.addListener('click', () => {
-        if (this.activeUserLogin === user.login) return;
-        this.activeUserLogin = user.login;
-
-        chatEmitter.emit('chat:open', { login: user.login, isLogined: user.isLogined });
-        this.renderList();
+        this.onUserClick(user);
       });
 
       this.view.appendUser(userItem);
     });
+  }
+
+  private playSound(): void {
+    this.notificationSound.play().catch((error) => {
+      console.warn('Sound blocked until user interaction:', error);
+    });
+    this.notificationSound.currentTime = 0;
   }
 }

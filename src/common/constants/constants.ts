@@ -1,5 +1,7 @@
 export const AUTH_STORAGE_KEY = 'rss-chat-auth';
 
+export const notificationSoundVolume = 0.3;
+export const sentSoundVolume = 0.3;
 /* ========================================================================== */
 /*                                 Validators                                 */
 /* ========================================================================== */

@@ -1,6 +1,8 @@
 export const pageTitleMessages = {
   authorization: 'Authorization',
   main: 'Fun Chat',
+  about: 'About',
+  notFound: '404',
 };
 
 export const inputMessages = {
@@ -56,8 +58,13 @@ export const chatInfoMessages = {
   noMessages: 'Write your first message...',
 };
 
-export const notificationMessage = {
+export const notificationMessages = {
   error: '🔌 Connection Error. The server is likely not running. Reconnecting...',
+};
+
+export const notFoundPageMessages = {
+  subtitle: 'Oops! Page not found.',
+  button: 'Go to Main Page',
 };
 
 export const footerMessages = {

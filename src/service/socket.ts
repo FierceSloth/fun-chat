@@ -1,3 +1,4 @@
+import { Notification } from '@/components/ui/notification/notification';
 import type { IDefaultResponse, SocketEvents } from '@app-types/types';
 import { appEmitter } from '@utils/emitter';
 import { authService } from './auth';
@@ -10,6 +11,7 @@ class SocketService {
   private taskQueue: Array<{ type: SocketEvents; payload: unknown }> = [];
 
   private isRestoringSession = false;
+  private notification = new Notification();
 
   /* ========================================================================== */
   /*                                Logic Methods                               */
@@ -51,6 +53,7 @@ class SocketService {
 
   private onOpen = (): void => {
     console.log('Connected to server');
+    this.notification.hide();
 
     if (authService.isAuthorized()) {
       const login = authService.getUserLogin();
@@ -91,7 +94,7 @@ class SocketService {
   };
 
   private onClose = (): void => {
-    console.warn('Connection closed. Reconnecting...');
+    this.notification.show();
     this.socket = null;
     this.isRestoringSession = false;
 

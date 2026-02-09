@@ -1,0 +1,17 @@
+.notification {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-error);
+  color: white;
+  text-align: center;
+  padding: 15px;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  font-weight: bold;
+
+  &.hidden {
+    transform: translateY(-100%);
+  }
+}

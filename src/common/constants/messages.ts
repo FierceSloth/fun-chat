@@ -56,6 +56,10 @@ export const chatInfoMessages = {
   noMessages: 'Write your first message...',
 };
 
+export const notificationMessage = {
+  error: '🔌 Connection Error. The server is likely not running. Reconnecting...',
+};
+
 export const footerMessages = {
   rssLink: 'RSS School',
   githubLink: 'FierceSloth',
